@@ -46,6 +46,7 @@ Build-Depends:
  libxen-dev [${ARCHES_XEN}],
  libxml2-dev,
  libxml2-utils,
+ libzfslinux-dev [linux-amd64 linux-arm64 linux-armhf linux-i386 linux-ppc64el linux-s390x],
  meson,
  po-debconf,
  python3-docutils,
