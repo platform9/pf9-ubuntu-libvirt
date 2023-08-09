@@ -31,6 +31,7 @@ Restrictions:
  allow-stderr,
  isolation-machine,
  needs-root,
+ skippable,
 
 Tests:
  build-test,
