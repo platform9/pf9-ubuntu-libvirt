@@ -18,6 +18,14 @@ set -e
 
 case "$1" in
     remove)
+        if [ -L /etc/dnsmasq.d/libvirt-daemon ]; then
+            echo "Removing libvirt-daemon dnsmasq configuration"
+            rm -f /etc/dnsmasq.d/libvirt-daemon || true
+
+            # Try to restart a potential system wide dnsmasq
+            invoke-rc.d dnsmasq restart || true
+        fi
+
         # Trigger daemon restart after removing a driver
         dpkg-trigger libvirt-restart-libvirtd
     ;;
