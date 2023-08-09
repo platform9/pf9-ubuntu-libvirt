@@ -17,6 +17,16 @@ set -e
 # the debian-policy package
 
 case "$1" in
+    remove)
+        if [ -L /etc/dnsmasq.d/libvirt-daemon ]; then
+            echo "Removing libvirt-daemon dnsmasq configuration"
+            rm -f /etc/dnsmasq.d/libvirt-daemon || true
+
+            # Try to restart a potential system wide dnsmasq
+            invoke-rc.d dnsmasq restart || true
+        fi
+    ;;
+
     purge)
         if getent passwd libvirt-qemu >/dev/null; then
             deluser libvirt-qemu >/dev/null || true
@@ -81,7 +91,7 @@ case "$1" in
         fi
     ;;
 
-    remove|upgrade|disappear|failed-upgrade|abort-install|abort-upgrade)
+    upgrade|disappear|failed-upgrade|abort-install|abort-upgrade)
     ;;
 
     *)
