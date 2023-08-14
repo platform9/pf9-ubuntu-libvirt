@@ -4,3 +4,4 @@ var/lib/libvirt/boot
 var/lib/libvirt/images
 var/log/libvirt
 usr/share/apport/package-hooks
+etc/dnsmasq.d-available
