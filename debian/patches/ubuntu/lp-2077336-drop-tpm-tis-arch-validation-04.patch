@@ -1,0 +1,120 @@
+From: Cole Robinson <crobinso@redhat.com>
+Date: Sat, 18 Jun 2022 13:22:52 -0400
+Subject: qemu: validate: use domcaps for tpm validation
+
+Replace tpm->type and tpm->model qemuCaps validation with the
+similar logic in domcaps.
+
+Reviewed-by: Michal Privoznik <mprivozn@redhat.com>
+Signed-off-by: Cole Robinson <crobinso@redhat.com>
+
+Origin: upstream, https://gitlab.com/libvirt/libvirt/-/commit/5f0765f90f852d70ed704401ee834f1b1db8227f
+Bug: https://gitlab.com/libvirt/libvirt/-/issues/329
+Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+source/libvirt/+bug/2077336
+Bug-Fedora: https://bugzilla.redhat.com/show_bug.cgi?id=2078995
+---
+ src/qemu/qemu_validate.c | 71 ++++++++++++------------------------------------
+ 1 file changed, 17 insertions(+), 54 deletions(-)
+
+diff --git a/src/qemu/qemu_validate.c b/src/qemu/qemu_validate.c
+index b308dea..c8a111c 100644
+--- a/src/qemu/qemu_validate.c
++++ b/src/qemu/qemu_validate.c
+@@ -4562,7 +4562,7 @@ qemuValidateDomainDeviceDefTPM(virDomainTPMDef *tpm,
+                                const virDomainDef *def,
+                                virQEMUCaps *qemuCaps)
+ {
+-    virQEMUCapsFlags flag;
++    virDomainCapsDeviceTPM tpmCaps = { 0 };
+ 
+     switch (tpm->version) {
+     case VIR_DOMAIN_TPM_VERSION_1_2:
+@@ -4593,57 +4593,28 @@ qemuValidateDomainDeviceDefTPM(virDomainTPMDef *tpm,
+         break;
+     }
+ 
+-    switch (tpm->type) {
+-    case VIR_DOMAIN_TPM_TYPE_PASSTHROUGH:
+-        if (!virQEMUCapsGet(qemuCaps, QEMU_CAPS_DEVICE_TPM_PASSTHROUGH))
+-            goto no_support;
+-        break;
+-
+-    case VIR_DOMAIN_TPM_TYPE_EMULATOR:
+-        if (!virQEMUCapsGet(qemuCaps, QEMU_CAPS_DEVICE_TPM_EMULATOR))
+-            goto no_support;
++    virQEMUCapsFillDomainDeviceTPMCaps(qemuCaps, &tpmCaps);
+ 
+-        break;
+-    case VIR_DOMAIN_TPM_TYPE_LAST:
+-        break;
++    if (!VIR_DOMAIN_CAPS_ENUM_IS_SET(tpmCaps.backendModel, tpm->type)) {
++        virReportError(VIR_ERR_CONFIG_UNSUPPORTED,
++                       _("The QEMU executable %s does not support TPM "
++                         "backend type %s"),
++                       def->emulator,
++                       virDomainTPMBackendTypeToString(tpm->type));
++        return -1;
+     }
+ 
+-    switch (tpm->model) {
+-    case VIR_DOMAIN_TPM_MODEL_TIS:
+-        flag = QEMU_CAPS_DEVICE_TPM_TIS;
+-        break;
+-    case VIR_DOMAIN_TPM_MODEL_CRB:
+-        flag = QEMU_CAPS_DEVICE_TPM_CRB;
+-        break;
+-    case VIR_DOMAIN_TPM_MODEL_SPAPR:
+-        flag = QEMU_CAPS_DEVICE_TPM_SPAPR;
+-        break;
+-    case VIR_DOMAIN_TPM_MODEL_SPAPR_PROXY:
+-        if (!ARCH_IS_PPC64(def->os.arch)) {
+-            virReportError(VIR_ERR_CONFIG_UNSUPPORTED,
+-                           _("TPM Proxy model %s is only available for "
+-                             "PPC64 guests"),
+-                          virDomainTPMModelTypeToString(tpm->model));
+-            return -1;
+-        }
+-
+-        /* TPM Proxy devices have 'passthrough' backend */
+-        if (tpm->type != VIR_DOMAIN_TPM_TYPE_PASSTHROUGH) {
+-            virReportError(VIR_ERR_CONFIG_UNSUPPORTED,
+-                           _("TPM Proxy model %s requires "
+-                             "'Passthrough' backend"),
+-                            virDomainTPMModelTypeToString(tpm->model));
+-        }
+-
+-        flag = QEMU_CAPS_DEVICE_SPAPR_TPM_PROXY;
+-        break;
+-    case VIR_DOMAIN_TPM_MODEL_LAST:
+-    default:
+-        virReportEnumRangeError(virDomainTPMModel, tpm->model);
++    if (ARCH_IS_PPC64(def->os.arch) &&
++        tpm->model == VIR_DOMAIN_TPM_MODEL_SPAPR_PROXY &&
++        tpm->type != VIR_DOMAIN_TPM_TYPE_PASSTHROUGH) {
++        virReportError(VIR_ERR_CONFIG_UNSUPPORTED,
++                       _("TPM Proxy model %s requires "
++                         "'Passthrough' backend"),
++                        virDomainTPMModelTypeToString(tpm->model));
+         return -1;
+     }
+ 
+-    if (!virQEMUCapsGet(qemuCaps, flag)) {
++    if (!VIR_DOMAIN_CAPS_ENUM_IS_SET(tpmCaps.model, tpm->model)) {
+         virReportError(VIR_ERR_CONFIG_UNSUPPORTED,
+                        _("The QEMU executable %s does not support TPM "
+                          "model %s"),
+@@ -4653,14 +4624,6 @@ qemuValidateDomainDeviceDefTPM(virDomainTPMDef *tpm,
+     }
+ 
+     return 0;
+-
+- no_support:
+-    virReportError(VIR_ERR_CONFIG_UNSUPPORTED,
+-                   _("The QEMU executable %s does not support TPM "
+-                     "backend type %s"),
+-                   def->emulator,
+-                   virDomainTPMBackendTypeToString(tpm->type));
+-    return -1;
+ }
+ 
+ 

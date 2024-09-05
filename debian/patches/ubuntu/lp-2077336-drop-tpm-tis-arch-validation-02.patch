@@ -1,0 +1,33 @@
+From: Cole Robinson <crobinso@redhat.com>
+Date: Sat, 18 Jun 2022 12:46:03 -0400
+Subject: qemu: command: Use correct tpm device for all non-x86
+
+The qemu `tpm-tis` device is an ISA device, so only really applicable
+to x86 archs. For all non-x86 archs we should use `tpm-tis-device`
+
+This fixes tpm-tis usage on armv7l and riscv
+
+Reviewed-by: Michal Privoznik <mprivozn@redhat.com>
+Signed-off-by: Cole Robinson <crobinso@redhat.com>
+
+Origin: upstream, https://gitlab.com/libvirt/libvirt/-/commit/b233bf89dc50dd338288a5a348889103496cfc42
+Bug: https://gitlab.com/libvirt/libvirt/-/issues/329
+Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+source/libvirt/+bug/2077336
+Bug-Fedora: https://bugzilla.redhat.com/show_bug.cgi?id=2078995
+---
+ src/qemu/qemu_command.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/src/qemu/qemu_command.c b/src/qemu/qemu_command.c
+index d822533..4beffa8 100644
+--- a/src/qemu/qemu_command.c
++++ b/src/qemu/qemu_command.c
+@@ -9708,7 +9708,7 @@ qemuBuildTPMDevCmd(virCommand *cmd,
+     const char *model = virDomainTPMModelTypeToString(tpm->model);
+     g_autofree char *tpmdev = g_strdup_printf("tpm-%s", tpm->info.alias);
+ 
+-    if (tpm->model == VIR_DOMAIN_TPM_MODEL_TIS && def->os.arch == VIR_ARCH_AARCH64)
++    if (tpm->model == VIR_DOMAIN_TPM_MODEL_TIS && !ARCH_IS_X86(def->os.arch))
+         model = "tpm-tis-device";
+ 
+     if (virJSONValueObjectAdd(&props,
