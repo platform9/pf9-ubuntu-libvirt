@@ -1,0 +1,31 @@
+From: Hector Cao <hector.cao@canonical.com>
+Date: Thu, 13 Feb 2025 11:09:34 +0100
+Subject: Allow acess for bridge-helper to sys devices node
+
+qemu-bridge-helper needs to read /sys/devices/system/node
+that is not allowed in the apparmor profile
+it does not make libvirtd fail but add an apparmor
+audit message. This patch allows to remove this apparmor
+warning
+
+Author: Hector Cao <hector.cao@canonical.com>
+Bug-Ubuntu: https://launchpad.net/bugs/2079869
+Forwarded: https://lists.ubuntu.com/archives/apparmor/2025-February/013499.html
+---
+ src/security/apparmor/usr.sbin.libvirtd.in | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/src/security/apparmor/usr.sbin.libvirtd.in b/src/security/apparmor/usr.sbin.libvirtd.in
+index 3659ddc..2afc4cb 100644
+--- a/src/security/apparmor/usr.sbin.libvirtd.in
++++ b/src/security/apparmor/usr.sbin.libvirtd.in
+@@ -141,6 +141,9 @@ profile libvirtd @sbindir@/libvirtd flags=(attach_disconnected) {
+    /etc/qemu/** r,
+    owner @{PROC}/*/status r,
+ 
++   # for gathering information about available host resources
++   /sys/devices/system/node/ r,
++
+    /usr/{lib,lib64,lib/qemu,libexec,libexec/qemu}/qemu-bridge-helper rmix,
+   }
+ 
