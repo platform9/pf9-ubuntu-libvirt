@@ -162,7 +162,6 @@ Recommends:
  libvirt-daemon-driver-storage-scsi (= ${binary:Version}),
  libvirt-daemon-lock (= ${binary:Version}),
  libvirt-daemon-plugin-lockd (= ${binary:Version}),
- libvirt-daemon-plugin-sanlock (= ${binary:Version}),
 Suggests:
  libvirt-daemon-driver-storage-gluster (= ${binary:Version}) [${ARCHES_GLUSTER}],
  libvirt-daemon-driver-storage-iscsi-direct (= ${binary:Version}),
@@ -171,6 +170,7 @@ Suggests:
  libvirt-daemon-driver-lxc (= ${binary:Version}) [linux-any],
  libvirt-daemon-driver-vbox (= ${binary:Version}) [${ARCHES_VBOX}],
  libvirt-daemon-driver-xen (= ${binary:Version}) [${ARCHES_XEN}],
+ libvirt-daemon-plugin-sanlock (= ${binary:Version}),
  libvirt-daemon-system (= ${binary:Version}),
 Conflicts:
  libvirt-daemon-system (<< 10.6.0-2~),
