@@ -1,3 +1,10 @@
+libvirt (10.10.0-1ubuntu2) plucky; urgency=medium
+
+  * d/control: Make libvirt-daemon Suggest (instead of Recommend)
+    libvirt-daemon-plugin-sanlock, which is in universe.
+
+ -- Sergio Durigan Junior <sergio.durigan@canonical.com>  Wed, 18 Dec 2024 12:16:35 -0500
+
 libvirt (10.10.0-1ubuntu1) plucky; urgency=medium
 
   * Merge with Debian unstable (LP: #2085246). Remaining changes:
