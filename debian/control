@@ -6,10 +6,10 @@ Uploaders:
  Guido Günther <agx@sigxcpu.org>,
  Andrea Bolognani <eof@kiyuko.org>,
 Build-Depends:
- augeas-tools [linux-any],
- bash-completion,
  debhelper-compat (= 13),
  dh-apparmor [linux-any],
+ augeas-tools [linux-any],
+ bash-completion,
  kmod [linux-any],
  libacl1-dev [linux-any],
  libapparmor-dev (>= 3.0.0) [linux-any],
@@ -45,7 +45,7 @@ Build-Depends:
  libtirpc-dev,
  libudev-dev [linux-any],
  libwireshark-dev [linux-any],
- libxen-dev [amd64 arm64 armhf],
+ libxen-dev [amd64 arm64],
  libxml2-dev,
  libxml2-utils,
  lvm2 [linux-any],
@@ -78,7 +78,7 @@ Depends:
 Suggests:
  libvirt-clients-qemu (= ${source:Version}) [amd64 arm64 armel armhf i386 loong64 mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sparc64 x32],
  libvirt-daemon (= ${binary:Version}) [linux-any],
- libvirt-login-shell (= ${binary:Version}) [alpha amd64 arm64 armel armhf hppa i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sh4 sparc64 x32],
+ libvirt-login-shell (= ${binary:Version}) [linux-any],
 Breaks:
  libvirt-daemon (<< 6.9.0-2~),
  libvirt-daemon-driver-qemu (<< 6.9.0-2~),
@@ -115,7 +115,7 @@ Description: Programs for the libvirt library (QEMU specific)
 
 Package: libvirt-login-shell
 Section: admin
-Architecture: alpha amd64 arm64 armel armhf hppa i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sh4 sparc64 x32
+Architecture: linux-any
 Depends:
  libvirt-clients (= ${binary:Version}),
  libvirt-common (= ${binary:Version}),
@@ -149,7 +149,7 @@ Depends:
  ${shlibs:Depends},
 Recommends:
  libvirt-daemon-driver-interface (= ${binary:Version}),
- libvirt-daemon-driver-lxc (= ${binary:Version}) [alpha amd64 arm64 armel armhf hppa i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sh4 sparc64 x32],
+ libvirt-daemon-driver-lxc (= ${binary:Version}) [linux-any],
  libvirt-daemon-driver-network (= ${binary:Version}),
  libvirt-daemon-driver-nodedev (= ${binary:Version}),
  libvirt-daemon-driver-nwfilter (= ${binary:Version}),
@@ -162,7 +162,7 @@ Recommends:
  libvirt-daemon-driver-storage-mpath (= ${binary:Version}),
  libvirt-daemon-driver-storage-scsi (= ${binary:Version}),
  libvirt-daemon-driver-vbox (= ${binary:Version}) [amd64 i386],
- libvirt-daemon-driver-xen (= ${binary:Version}) [amd64 arm64 armhf],
+ libvirt-daemon-driver-xen (= ${binary:Version}) [amd64 arm64],
  libvirt-daemon-lock (= ${binary:Version}),
  libvirt-daemon-plugin-lockd (= ${binary:Version}),
  libvirt-daemon-plugin-sanlock (= ${binary:Version}),
@@ -312,7 +312,7 @@ Description: Virtualization daemon QEMU connection driver
 
 Package: libvirt-daemon-driver-lxc
 Section: admin
-Architecture: alpha amd64 arm64 armel armhf hppa i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sh4 sparc64 x32
+Architecture: linux-any
 Multi-Arch: no
 Depends:
  libvirt-common (= ${binary:Version}),
@@ -357,7 +357,7 @@ Description: Virtualization daemon VirtualBox connection driver
 
 Package: libvirt-daemon-driver-xen
 Section: admin
-Architecture: amd64 arm64 armhf
+Architecture: amd64 arm64
 Multi-Arch: no
 Depends:
  libvirt-common (= ${binary:Version}),
@@ -612,10 +612,10 @@ Architecture: linux-any
 Multi-arch: no
 Depends:
  dnsmasq-base,
+ iptables | nftables,
  libvirt-common (= ${binary:Version}),
  libvirt-daemon (= ${binary:Version}),
  libvirt0 (= ${binary:Version}),
- nftables | iptables,
  ${misc:Depends},
  ${shlibs:Depends},
 Breaks:
@@ -792,8 +792,8 @@ Depends:
  libvirt0 (= ${binary:Version}),
  ${misc:Depends},
 Recommends:
- libvirt-daemon-driver-lxc (= ${binary:Version}) [alpha amd64 arm64 armel armhf hppa i386 loong64 m68k mips64el mipsel powerpc ppc64 ppc64el riscv64 s390x sh4 sparc64 x32],
- libvirt-daemon-driver-xen (= ${binary:Version}) [amd64 arm64 armhf],
+ libvirt-daemon-driver-lxc (= ${binary:Version}) [linux-any],
+ libvirt-daemon-driver-xen (= ${binary:Version}) [amd64 arm64],
  libvirt-daemon-lock (= ${binary:Version}),
 Description: Virtualization daemon typical deployment
  Libvirt is a C toolkit to interact with the virtualization capabilities
