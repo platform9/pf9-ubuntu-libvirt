@@ -53,3 +53,5 @@ ubuntu/lp-2083986-fix-migration-custom-xml.patch
 ubuntu/lp-2083986-change-return-type-qemuDomainUpdateCPU-to-void.patch
 ubuntu/lp-2083986-change-return-type-qemuDomainFixupCPUs-to-void.patch
 ubuntu/lp-2083986-drop-vmx-from-migratable-cpu-when-origCPU-set.patch
+ubuntu-aa/virt-aa-helper-allow-riscv64-EDK-II.patch
+ubuntu/lp-2084136-fix-get-number-block-io-throttle-params.patch

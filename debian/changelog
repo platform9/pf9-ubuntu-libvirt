@@ -1,3 +1,15 @@
+libvirt (10.0.0-2ubuntu8.6) noble; urgency=medium
+
+  - d/p/u/lp-2084136-fix-get-number-block-io-throttle-params.patch:
+    Fix issue preventing the user to obtain the number of block I/O
+    parameters. (LP: #2084136)
+
+  [ Heinrich Schuchardt ]
+  - d/p/ubuntu-aa/virt-aa-helper-allow-riscv64-EDK-II.patch
+    virt-aa-helper: allow riscv64 EDK II (LP: #2091357)
+
+ -- Sergio Durigan Junior <sergio.durigan@canonical.com>  Mon, 20 Jan 2025 14:38:05 -0500
+
 libvirt (10.0.0-2ubuntu8.5) noble; urgency=medium
 
   - d/p/u/lp-2051754-*.patch: Refresh patches against accepted
