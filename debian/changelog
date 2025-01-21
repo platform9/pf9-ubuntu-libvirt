@@ -1,3 +1,11 @@
+libvirt (10.6.0-1ubuntu3.2) oracular; urgency=medium
+
+  [ Heinrich Schuchardt ]
+  - d/p/ubuntu-aa/virt-aa-helper-allow-riscv64-EDK-II.patch
+    virt-aa-helper: allow riscv64 EDK II (LP: #2091357)
+
+ -- Sergio Durigan Junior <sergio.durigan@canonical.com>  Mon, 20 Jan 2025 19:14:51 -0500
+
 libvirt (10.6.0-1ubuntu3.1) oracular; urgency=medium
 
    - d/p/u/lp-2083986-drop-vmx-from-migratable-cpu-when-origCPU-set.patch:
