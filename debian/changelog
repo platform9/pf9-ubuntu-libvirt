@@ -1,3 +1,10 @@
+libvirt (10.10.0-4ubuntu2) plucky; urgency=medium
+
+  * d/p/u/virsysinfo-fix-RISC-V-detection.patch: Fix compiler macro to
+    correctly detect RISC-V. (LP: #2095488)
+
+ -- Sergio Durigan Junior <sergio.durigan@canonical.com>  Wed, 22 Jan 2025 18:12:00 -0500
+
 libvirt (10.10.0-4ubuntu1) plucky; urgency=medium
 
   * Merge with Debian unstable (LP: #2093212, #2093355). Remaining changes:
