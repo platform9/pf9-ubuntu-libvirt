@@ -35,6 +35,8 @@ ubuntu/lp-2051754-Add-vmx-features-to-SapphireRapids.patch
 ubuntu/lp-2051754-Add-vmx-features-to-Skylake.patch
 ubuntu/lp-2051754-Add-vmx-features-to-Snowridge.patch
 ubuntu/lp-2051754-Add-vmx-features-to-Westmere.patch
+ubuntu/virsysinfo-Try-reading-DMI-table.patch
+ubuntu/virsysinfo-fix-RISC-V-detection.patch
 
 # Ubuntu Apparmor Changes
 ubuntu-aa/0020-virt-aa-helper-ubuntu-storage-paths.patch
