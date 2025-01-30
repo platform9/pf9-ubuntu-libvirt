@@ -72,6 +72,20 @@ delete_protective_diversion() {
         --divert "$usrfile.usr-is-merged" \
         --remove "$usrfile"
 }
+systemd_daemon_reload() {
+    if [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ]; then
+        systemctl --system daemon-reload >/dev/null || true
+    fi
+}
+systemd_unit_restart_if_active() {
+    if [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ]; then
+        for unit in "$@"; do
+            if systemctl is-active -q "$unit"; then
+                deb-systemd-invoke restart "$unit" >/dev/null || true
+            fi
+        done
+    fi
+}
 
 DAEMON_SYSTEM_TO_DAEMON="
     /etc/apparmor.d/usr.sbin.libvirtd
@@ -122,6 +136,11 @@ case "$1" in
                 -- \
                 "$@"
         done
+    ;;
+
+    triggered)
+        systemd_daemon_reload
+        systemd_unit_restart_if_active libvirtd.service
     ;;
 
     abort-upgrade|abort-remove|abort-deconfigure)

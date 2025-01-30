@@ -84,20 +84,6 @@ finish_conffile_transfer() {
         return 0
     fi
 }
-systemd_daemon_reload() {
-    if [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ]; then
-        systemctl --system daemon-reload >/dev/null || true
-    fi
-}
-systemd_unit_restart_if_active() {
-    if [ -z "${DPKG_ROOT:-}" ] && [ -d /run/systemd/system ]; then
-        for unit in "$@"; do
-            if systemctl is-active -q "$unit"; then
-                deb-systemd-invoke restart "$unit" >/dev/null || true
-            fi
-        done
-    fi
-}
 
 NWFILTERS="
     allow-arp
@@ -157,10 +143,8 @@ case "$1" in
                 "$@"
         done
 
-        # Since we might have changed the on-disk configuration for some
-        # services, restart them so that they can pick up the new settings
-        systemd_daemon_reload
-        systemd_unit_restart_if_active libvirtd.service
+        # Trigger daemon restart after installing configuration files
+        dpkg-trigger libvirt-restart-libvirtd
     ;;
 
     abort-upgrade|abort-remove|abort-deconfigure)
