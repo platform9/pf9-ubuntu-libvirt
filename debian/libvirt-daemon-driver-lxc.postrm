@@ -17,6 +17,11 @@ set -e
 # the debian-policy package
 
 case "$1" in
+    remove)
+        # Trigger daemon restart after removing a driver
+        dpkg-trigger libvirt-restart-libvirtd
+    ;;
+
     purge)
         # Obsolete AppArmor stuff included until 9.6.0-1
         ABSTRACTIONS_DIR="/etc/apparmor.d/abstractions"
@@ -34,7 +39,7 @@ case "$1" in
         fi
     ;;
 
-    remove|upgrade|disappear|failed-upgrade|abort-install|abort-upgrade)
+    upgrade|disappear|failed-upgrade|abort-install|abort-upgrade)
     ;;
 
     *)
