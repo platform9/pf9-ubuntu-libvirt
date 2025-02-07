@@ -85,11 +85,8 @@ libvirt (11.0.0-2ubuntu1) plucky; urgency=medium
     - d/control: Make libvirt-daemon Suggest (instead of Recommend)
       libvirt-daemon-plugin-sanlock, which is in universe.
   * Drop changes:
-    - d/p/ubuntu-aa/virt-aa-helper-allow-riscv64-EDK-II.patch:
-      virt-aa-helper: allow riscv64 EDK II (LP #2091357)
-      [ Incorporated by Debian. ]
-  * d/p/u/virsysinfo-fix-RISC-V-detection.patch: Fix compiler macro to
-    correctly detect RISC-V. (LP: #2095488)
+    - d/p/u/virsysinfo-fix-RISC-V-detection.patch: Fix compiler macro to
+      correctly detect RISC-V. [ in Debian 11.0.0-2 ]
 
  -- Christian Ehrhardt <christian.ehrhardt@canonical.com>  Fri, 07 Feb 2025 10:55:55 +0100
 
