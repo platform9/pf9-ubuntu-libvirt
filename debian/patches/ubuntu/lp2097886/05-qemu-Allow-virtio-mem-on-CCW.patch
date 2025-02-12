@@ -1,0 +1,33 @@
+From: Michal Privoznik <mprivozn@redhat.com>
+Date: Wed, 15 Jan 2025 13:00:36 +0100
+Subject: qemu: Allow virtio-mem on CCW
+
+After previous commits, we can allow virtio-mem to live on CCW
+channel.
+
+Signed-off-by: Michal Privoznik <mprivozn@redhat.com>
+Reviewed-by: Boris Fiuczynski <fiuczy@linux.ibm.com>
+
+Origin: upstream, https://gitlab.com/libvirt/libvirt/-/commit/ee0320a7fc
+Bug-Ubuntu: https://bugs.launchpad.net/bugs/2097886
+Last-Update: 2025-02-12
+---
+ src/qemu/qemu_domain.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/src/qemu/qemu_domain.c b/src/qemu/qemu_domain.c
+index 5bcdaa7..b439755 100644
+--- a/src/qemu/qemu_domain.c
++++ b/src/qemu/qemu_domain.c
+@@ -7674,9 +7674,10 @@ qemuDomainDefValidateMemoryHotplugDevice(const virDomainMemoryDef *mem,
+ 
+     case VIR_DOMAIN_MEMORY_MODEL_VIRTIO_MEM:
+         if (mem->info.type != VIR_DOMAIN_DEVICE_ADDRESS_TYPE_PCI &&
++            mem->info.type != VIR_DOMAIN_DEVICE_ADDRESS_TYPE_CCW &&
+             mem->info.type != VIR_DOMAIN_DEVICE_ADDRESS_TYPE_NONE) {
+             virReportError(VIR_ERR_CONFIG_UNSUPPORTED,
+-                           _("only 'pci' addresses are supported for the %1$s device"),
++                           _("only 'pci' and 'ccw' addresses are supported for the %1$s device"),
+                            virDomainMemoryModelTypeToString(mem->model));
+             return -1;
+         }
