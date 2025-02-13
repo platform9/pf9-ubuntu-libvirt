@@ -1,3 +1,13 @@
+libvirt (11.0.0-2ubuntu2) plucky; urgency=medium
+
+  * d/p/u/lp2097886: Enable virtio-mem support not in 11.0 (LP: #2097886)
+
+  [ Hector Cao ]
+  * d/p/u-aa/lp2079869-*: allow access for bridge helper to sys node
+    (LP: #2079869)
+
+ -- Lukas Märdian <slyon@ubuntu.com>  Thu, 13 Feb 2025 09:40:13 +0100
+
 libvirt (11.0.0-2ubuntu1) plucky; urgency=medium
 
   * Merge with Debian unstable (LP: #2092350). Remaining changes:

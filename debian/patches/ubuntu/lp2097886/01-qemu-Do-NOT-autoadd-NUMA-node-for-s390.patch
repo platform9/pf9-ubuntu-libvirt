@@ -1,0 +1,47 @@
+From: Michal Privoznik <mprivozn@redhat.com>
+Date: Mon, 20 Jan 2025 17:10:24 +0100
+Subject: qemu: Do NOT autoadd NUMA node for s390
+
+In some cases, we might automatically add a NUMA node. But this
+doesn't work for s390 really, because in its commit
+v2.12.0-rc0~41^2~6 QEMU forbade specifying NUMA nodes for s390.
+Suppress automatic adding of NUMA node on our side.
+
+Signed-off-by: Michal Privoznik <mprivozn@redhat.com>
+Reviewed-by: David Hildenbrand <david@redhat.com>
+Reviewed-by: Boris Fiuczynski <fiuczy@linux.ibm.com>
+
+Origin: upstream, https://gitlab.com/libvirt/libvirt/-/commit/22e90a3b17
+Bug-Ubuntu: https://bugs.launchpad.net/bugs/2097886
+Last-Update: 2025-02-12
+---
+ src/qemu/qemu_domain.c    | 3 ++-
+ src/qemu/qemu_postparse.c | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/src/qemu/qemu_domain.c b/src/qemu/qemu_domain.c
+index fae8e77..5bcdaa7 100644
+--- a/src/qemu/qemu_domain.c
++++ b/src/qemu/qemu_domain.c
+@@ -7762,7 +7762,8 @@ qemuDomainDefValidateMemoryHotplug(const virDomainDef *def,
+         return 0;
+     }
+ 
+-    if (!ARCH_IS_PPC64(def->os.arch)) {
++    if (!ARCH_IS_PPC64(def->os.arch) &&
++        !ARCH_IS_S390(def->os.arch)) {
+         /* due to guest support, qemu would silently enable NUMA with one node
+          * once the memory hotplug backend is enabled. To avoid possible
+          * confusion we will enforce user originated numa configuration along
+diff --git a/src/qemu/qemu_postparse.c b/src/qemu/qemu_postparse.c
+index 1f90779..20ee333 100644
+--- a/src/qemu/qemu_postparse.c
++++ b/src/qemu/qemu_postparse.c
+@@ -1805,6 +1805,7 @@ qemuDomainDefNumaAutoAdd(virDomainDef *def,
+ 
+     if (!abiUpdate ||
+         !virDomainDefHasMemoryHotplug(def) ||
++        qemuDomainIsS390CCW(def) ||
+         virDomainNumaGetNodeCount(def->numa) > 0) {
+         return 0;
+     }

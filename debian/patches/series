@@ -12,6 +12,12 @@ ubuntu/dnsmasq-as-priv-user
 ubuntu/ovmf_paths.patch
 ubuntu/wait-for-qemu-kvm.patch
 ubuntu/swtpm-by-swtpm-user.patch
+ubuntu/lp2097886/01-qemu-Do-NOT-autoadd-NUMA-node-for-s390.patch
+ubuntu/lp2097886/02-qemu_command-Use-qemuBuildVirtioDevProps-to-build-cm.patch
+ubuntu/lp2097886/03-qemu_caps-Introduce-QEMU_CAPS_DEVICE_VIRTIO_MEM_CCW.patch
+ubuntu/lp2097886/04-qemu-Validate-virtio-mem-ccw.patch
+ubuntu/lp2097886/05-qemu-Allow-virtio-mem-on-CCW.patch
+ubuntu/lp2097886/06-qemuxmlconftest-Introduce-memory-hotplug-virtio-mem-.patch
 
 # Ubuntu Apparmor Changes
 ubuntu-aa/0020-virt-aa-helper-ubuntu-storage-paths.patch
@@ -21,3 +27,4 @@ ubuntu-aa/0032-apparmor-libvirt-qemu-Allow-reading-charm-specific-c.patch
 ubuntu-aa/0033-UBUNTU-only-apparmor-for-kvm.powerpc-LP-1680384.patch
 ubuntu-aa/0034-apparmor-virt-aa-helper-access-for-snapped-nova.patch
 ubuntu-aa/lp-1815910-allow-vhost-hotplug.patch
+ubuntu-aa/lp2079869-allow-access-for-bridge-helper-to-sys-devices-system.patch

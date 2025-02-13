@@ -1,0 +1,88 @@
+From: Michal Privoznik <mprivozn@redhat.com>
+Date: Wed, 15 Jan 2025 10:46:16 +0100
+Subject: qemu_caps: Introduce QEMU_CAPS_DEVICE_VIRTIO_MEM_CCW
+
+This capability tracks whether QEMU supports virtio-mem-ccw
+device. Introduced in QEMU commit v9.2.0-492-gaa910c20ec only
+upcoming release of QEMU supports the device.
+
+Signed-off-by: Michal Privoznik <mprivozn@redhat.com>
+Reviewed-by: Boris Fiuczynski <fiuczy@linux.ibm.com>
+
+Backported to Jammy, dropping
+- tests/qemucapabilitiesdata/caps_10.0.0_s390x.xml
+but adding the 'virtio-mem-ccw' flag to the 9.2.0 caps (LP: #2097884):
+- tests/qemucapabilitiesdata/caps_9.2.0_s390x.{xml,replies}
+and resolving conflicts in :
+- src/qemu/qemu_capabilities.c
+- src/qemu/qemu_capabilities.h
+
+Origin: backport, https://gitlab.com/libvirt/libvirt/-/commit/a46e33a925
+Bug-Ubuntu: https://bugs.launchpad.net/bugs/2097886
+Last-Update: 2025-02-12
+---
+ src/qemu/qemu_capabilities.c                        | 2 ++
+ src/qemu/qemu_capabilities.h                        | 1 +
+ tests/qemucapabilitiesdata/caps_9.2.0_s390x.replies | 4 ++++
+ tests/qemucapabilitiesdata/caps_9.2.0_s390x.xml     | 1 +
+ 4 files changed, 8 insertions(+)
+
+diff --git a/src/qemu/qemu_capabilities.c b/src/qemu/qemu_capabilities.c
+index 50e514b..d284d5b 100644
+--- a/src/qemu/qemu_capabilities.c
++++ b/src/qemu/qemu_capabilities.c
+@@ -725,6 +725,7 @@ VIR_ENUM_IMPL(virQEMUCaps,
+ 
+               /* 470 */
+               "migrate-incoming.exit-on-error", /* QEMU_CAPS_MIGRATE_INCOMING_EXIT_ON_ERROR */
++              "virtio-mem-ccw", /* QEMU_CAPS_DEVICE_VIRTIO_MEM_CCW */
+     );
+ 
+ 
+@@ -1413,6 +1414,7 @@ struct virQEMUCapsStringFlags virQEMUCapsObjectTypes[] = {
+     { "virtio-sound-device", QEMU_CAPS_DEVICE_VIRTIO_SOUND },
+     { "sev-snp-guest", QEMU_CAPS_SEV_SNP_GUEST },
+     { "acpi-erst", QEMU_CAPS_DEVICE_ACPI_ERST },
++    { "virtio-mem-ccw", QEMU_CAPS_DEVICE_VIRTIO_MEM_CCW },
+ };
+ 
+ 
+diff --git a/src/qemu/qemu_capabilities.h b/src/qemu/qemu_capabilities.h
+index 398749a..b4fc94f 100644
+--- a/src/qemu/qemu_capabilities.h
++++ b/src/qemu/qemu_capabilities.h
+@@ -704,6 +704,7 @@ typedef enum { /* virQEMUCapsFlags grouping marker for syntax-check */
+ 
+     /* 470 */
+     QEMU_CAPS_MIGRATE_INCOMING_EXIT_ON_ERROR, /* exit-on-error argument of migrate-incoming command */
++    QEMU_CAPS_DEVICE_VIRTIO_MEM_CCW, /* -device virtio-mem-ccw */
+ 
+     QEMU_CAPS_LAST /* this must always be the last item */
+ } virQEMUCapsFlags;
+diff --git a/tests/qemucapabilitiesdata/caps_9.2.0_s390x.replies b/tests/qemucapabilitiesdata/caps_9.2.0_s390x.replies
+index 9a58aca..77557f8 100644
+--- a/tests/qemucapabilitiesdata/caps_9.2.0_s390x.replies
++++ b/tests/qemucapabilitiesdata/caps_9.2.0_s390x.replies
+@@ -23906,6 +23906,10 @@
+       "name": "usb-braille",
+       "parent": "usb-serial-dev"
+     },
++    {
++      "name": "virtio-mem-ccw",
++      "parent": "virtio-md-ccw"
++    },
+     {
+       "name": "z9EC.2-s390x-cpu",
+       "parent": "s390x-cpu"
+diff --git a/tests/qemucapabilitiesdata/caps_9.2.0_s390x.xml b/tests/qemucapabilitiesdata/caps_9.2.0_s390x.xml
+index 767a95b..ef03c23 100644
+--- a/tests/qemucapabilitiesdata/caps_9.2.0_s390x.xml
++++ b/tests/qemucapabilitiesdata/caps_9.2.0_s390x.xml
+@@ -138,6 +138,7 @@
+   <flag name='netdev-stream-reconnect-miliseconds'/>
+   <flag name='query-cpu-model-expansion.deprecated-props'/>
+   <flag name='migrate-incoming.exit-on-error'/>
++  <flag name='virtio-mem-ccw'/>
+   <version>9001050</version>
+   <microcodeVersion>39100247</microcodeVersion>
+   <package>v9.1.0-1348-g11b8920ed2</package>
