@@ -1,10 +1,16 @@
-libvirt (10.0.0-2ubuntu8.7) UNRELEASED; urgency=medium
+libvirt (10.0.0-2ubuntu8.7) noble; urgency=medium
 
+  [ Heinrich Schuchardt ]
   * Fix compiler macro to correctly detect RISC-V (LP: #2095488)
     - d/p/u/lp-2095488-virsysinfo-Try-reading-DMI-table.patch
     - d/p/u/lp-2095488-virsysinfo-fix-RISC-V-detection.patch
 
- -- Heinrich Schuchardt <heinrich.schuchardt@canonical.com>  Thu, 23 Jan 2025 15:36:30 +0100
+  [ Lukas Märdian ]
+  * Add full boot order support on s390x (LP: #2051239)
+    - d/p/u/lp2051239/1-qemu-capabilities-Add-QEMU_CAPS_VIRTIO_CCW_DEVICE.patch
+    - d/p/u/lp2051239/2-qemu-command-add-multi-boot-device-support-on-s39.patch
+
+ -- Lukas Märdian <slyon@ubuntu.com>  Wed, 12 Mar 2025 09:35:42 +0100
 
 libvirt (10.0.0-2ubuntu8.6) noble; urgency=medium
 
