@@ -13,7 +13,8 @@ Some mips-based Loongson-3 processors also have SMBIOS.
 Signed-off-by: Brett Holman <brett.holman@canonical.com>
 Reviewed-by: Kristina Hanicova <khanicov@redhat.com>
 Reviewed-by: Jim Fehlig <jfehlig@suse.com>
-Origin: https://gitlab.com/libvirt/libvirt/-/commit/b902cfece0db71c3421b0bfe0e05d1dbe7890c31
+Bug-Ubuntu: https://bugs.launchpad.net/bugs/2095488
+Origin: upstream, https://gitlab.com/libvirt/libvirt/-/commit/b902cfece0db71c3421b0bfe0e05d1dbe7890c31
 ---
  src/util/virsysinfo.c | 2 ++
  1 file changed, 2 insertions(+)

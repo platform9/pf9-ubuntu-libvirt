@@ -7,7 +7,7 @@ The correct compiler define to detect the RISC-V architecture is __riscv.
 Fixes: b902cfece0db ("virsysinfo: Try reading DMI table")
 Signed-off-by: Heinrich Schuchardt <heinrich.schuchardt@canonical.com>
 Bug-Ubuntu: https://bugs.launchpad.net/bugs/2095488
-Origin: https://gitlab.com/libvirt/libvirt/-/commit/3e9440dbcb39846c96ada55bd29ff6ae9fff6d93
+Origin: upstream, https://gitlab.com/libvirt/libvirt/-/commit/3e9440dbcb39846c96ada55bd29ff6ae9fff6d93
 ---
  src/util/virsysinfo.c | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
