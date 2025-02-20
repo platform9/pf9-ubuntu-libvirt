@@ -13,6 +13,8 @@ ubuntu/ovmf_paths.patch
 ubuntu/wait-for-qemu-kvm.patch
 ubuntu/swtpm-by-swtpm-user.patch
 ubuntu/lp-2095488-virsysinfo-fix-RISC-V-detection.patch
+ubuntu/lp2051239/1-qemu-capabilities-Add-QEMU_CAPS_VIRTIO_CCW_DEVICE.patch
+ubuntu/lp2051239/2-qemu-command-add-multi-boot-device-support-on-s39.patch
 
 # Ubuntu Apparmor Changes
 ubuntu-aa/0020-virt-aa-helper-ubuntu-storage-paths.patch
