@@ -1,3 +1,10 @@
+libvirt (8.0.0-1ubuntu7.11) jammy; urgency=medium
+
+  * d/p/u/lp-2077336-drop-tpm-tis-arch-validation-*.patch: Drop tpm-tis
+    validation and fix armv7l VM creation. (LP: #2077336)
+
+ -- Sergio Durigan Junior <sergio.durigan@canonical.com>  Wed, 04 Sep 2024 21:27:45 -0400
+
 libvirt (8.0.0-1ubuntu7.10) jammy-security; urgency=medium
 
   * SECURITY UPDATE: off-by-one in udevListInterfacesByStatus()
