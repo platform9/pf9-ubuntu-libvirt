@@ -1,3 +1,10 @@
+libvirt (10.0.0-2ubuntu8.7) noble; urgency=medium
+
+  * apparmor: Allow SGX if configured (LP: #2100024)
+    - d/p/u-aa/lp-2100024-Allow-SGX-if-configured.patch
+
+ -- Lukas Märdian <slyon@ubuntu.com>  Wed, 05 Mar 2025 12:36:58 +0100
+
 libvirt (10.0.0-2ubuntu8.6) noble; urgency=medium
 
   - d/p/u/lp-2084136-fix-get-number-block-io-throttle-params.patch:
