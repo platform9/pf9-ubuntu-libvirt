@@ -1,3 +1,10 @@
+libvirt (10.6.0-1ubuntu3.3) oracular; urgency=medium
+
+  * apparmor: Allow SGX if configured (LP: #2100024)
+    - d/p/u-aa/lp-2100024-Allow-SGX-if-configured.patch
+
+ -- Lukas Märdian <slyon@ubuntu.com>  Wed, 05 Mar 2025 12:30:20 +0100
+
 libvirt (10.6.0-1ubuntu3.2) oracular; urgency=medium
 
   [ Heinrich Schuchardt ]
