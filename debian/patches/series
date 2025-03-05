@@ -52,6 +52,10 @@ ubuntu/lp-2028057-20-add-missing-feature-arch-lbr.patch
 ubuntu/lp-2028057-21-add-missing-feature-xfd.patch
 ubuntu/lp-2028057-22-add-missing-feature-intel-pt-lip.patch
 ubuntu/lp-2028057-23-add-new-CPU-model-Intel-SapphireRapids.patch
+ubuntu/lp-2077336-drop-tpm-tis-arch-validation-01.patch
+ubuntu/lp-2077336-drop-tpm-tis-arch-validation-02.patch
+ubuntu/lp-2077336-drop-tpm-tis-arch-validation-03.patch
+ubuntu/lp-2077336-drop-tpm-tis-arch-validation-04.patch
 
 # Ubuntu Apparmor Changes
 ubuntu-aa/0020-virt-aa-helper-ubuntu-storage-paths.patch

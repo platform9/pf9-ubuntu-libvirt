@@ -1,0 +1,73 @@
+From: Cole Robinson <crobinso@redhat.com>
+Date: Sat, 18 Jun 2022 13:21:57 -0400
+Subject: tests: mock swtpm initialization for all qemu tests
+
+Don't restrict this to domcaps testing only, we will soon
+need it for qemu command line validation
+
+Reviewed-by: Michal Privoznik <mprivozn@redhat.com>
+Signed-off-by: Cole Robinson <crobinso@redhat.com>
+
+Origin: backport, https://gitlab.com/libvirt/libvirt/-/commit/8b09303f247ab03955268299b550a3a21601c66b
+Bug: https://gitlab.com/libvirt/libvirt/-/issues/329
+Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+source/libvirt/+bug/2077336
+Bug-Fedora: https://bugzilla.redhat.com/show_bug.cgi?id=2078995
+---
+ tests/domaincapstest.c |  7 -------
+ tests/testutilsqemu.c  | 11 +++++++++++
+ 2 files changed, 11 insertions(+), 7 deletions(-)
+
+diff --git a/tests/domaincapstest.c b/tests/domaincapstest.c
+index da5c629..3b8216a 100644
+--- a/tests/domaincapstest.c
++++ b/tests/domaincapstest.c
+@@ -22,7 +22,6 @@
+ #include "domain_capabilities.h"
+ #include "virfilewrapper.h"
+ #include "configmake.h"
+-#include "virtpm.h"
+ 
+ 
+ #define VIR_FROM_THIS VIR_FROM_NONE
+@@ -129,12 +128,6 @@ fillQemuCaps(virDomainCaps *domCaps,
+ }
+ 
+ 
+-/* Enough to tell capabilities code that swtpm is usable */
+-bool virTPMHasSwtpm(void)
+-{
+-    return true;
+-}
+-
+ #endif /* WITH_QEMU */
+ 
+ 
+diff --git a/tests/testutilsqemu.c b/tests/testutilsqemu.c
+index cb665e5..489cbaf 100644
+--- a/tests/testutilsqemu.c
++++ b/tests/testutilsqemu.c
+@@ -13,6 +13,10 @@
+ # include "virstring.h"
+ # include "virfilecache.h"
+ # include "virutil.h"
++# include "virtpm.h"
++
++# include <sys/types.h>
++# include <fcntl.h>
+ 
+ # define VIR_FROM_THIS VIR_FROM_QEMU
+ 
+@@ -124,6 +128,13 @@ virFindFileInPath(const char *file)
+ }
+ 
+ 
++/* Enough to tell capabilities code that swtpm is usable */
++bool virTPMHasSwtpm(void)
++{
++    return true;
++}
++
++
+ virCapsHostNUMA *
+ virCapabilitiesHostNUMANewHost(void)
+ {

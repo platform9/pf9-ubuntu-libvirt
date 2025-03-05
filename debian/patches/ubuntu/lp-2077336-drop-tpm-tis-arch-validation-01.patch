@@ -1,0 +1,36 @@
+From: Cole Robinson <crobinso@redhat.com>
+Date: Sat, 18 Jun 2022 12:52:29 -0400
+Subject: qemu: validate: Drop tpm-tis arch validation
+
+Checking against qemu capabilities should be enough here
+
+Resolves: https://gitlab.com/libvirt/libvirt/-/issues/329
+
+Reviewed-by: Michal Privoznik <mprivozn@redhat.com>
+Signed-off-by: Cole Robinson <crobinso@redhat.com>
+
+Origin: upstream, https://gitlab.com/libvirt/libvirt/-/commit/5aec476e2e3377ab9253e4f11d63619a4fa0a870
+Bug: https://gitlab.com/libvirt/libvirt/-/issues/329
+Bug-Ubuntu: https://bugs.launchpad.net/ubuntu/+source/libvirt/+bug/2077336
+Bug-Fedora: https://bugzilla.redhat.com/show_bug.cgi?id=2078995
+---
+ src/qemu/qemu_validate.c | 6 ------
+ 1 file changed, 6 deletions(-)
+
+diff --git a/src/qemu/qemu_validate.c b/src/qemu/qemu_validate.c
+index 3a69733..b308dea 100644
+--- a/src/qemu/qemu_validate.c
++++ b/src/qemu/qemu_validate.c
+@@ -4610,12 +4610,6 @@ qemuValidateDomainDeviceDefTPM(virDomainTPMDef *tpm,
+ 
+     switch (tpm->model) {
+     case VIR_DOMAIN_TPM_MODEL_TIS:
+-        if (!ARCH_IS_X86(def->os.arch) && (def->os.arch != VIR_ARCH_AARCH64)) {
+-            virReportError(VIR_ERR_CONFIG_UNSUPPORTED,
+-                           _("TPM model '%s' is only available for x86 and aarch64 guests"),
+-                          virDomainTPMModelTypeToString(tpm->model));
+-            return -1;
+-        }
+         flag = QEMU_CAPS_DEVICE_TPM_TIS;
+         break;
+     case VIR_DOMAIN_TPM_MODEL_CRB:
