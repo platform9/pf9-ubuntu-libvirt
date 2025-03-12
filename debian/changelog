@@ -1,3 +1,9 @@
+libvirt (11.0.0-2ubuntu3) plucky; urgency=medium
+
+  * Rebuild against new libxen4.20.
+
+ -- Gianfranco Costamagna <locutusofborg@debian.org>  Wed, 12 Mar 2025 08:14:40 +0100
+
 libvirt (11.0.0-2ubuntu2) plucky; urgency=medium
 
   * d/p/u/lp2097886: Enable virtio-mem support not in 11.0 (LP: #2097886)
