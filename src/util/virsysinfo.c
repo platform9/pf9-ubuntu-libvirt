@@ -1248,7 +1248,9 @@ virSysinfoRead(void)
 #elif !defined(WIN32) && \
     (defined(__x86_64__) || \
      defined(__i386__) || \
-     defined(__amd64__))
+     defined(__amd64__) || \
+     defined(__riscv__) || \
+     defined(__mips__))
     return virSysinfoReadDMI();
 #else /* WIN32 || not supported arch */
     /*
