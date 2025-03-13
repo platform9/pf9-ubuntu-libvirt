@@ -1,3 +1,19 @@
+libvirt (10.0.0-2ubuntu8.7) noble; urgency=medium
+
+  [ Heinrich Schuchardt ]
+  * Fix compiler macro to correctly detect RISC-V (LP: #2095488)
+    - d/p/u/lp-2095488-virsysinfo-Try-reading-DMI-table.patch
+    - d/p/u/lp-2095488-virsysinfo-fix-RISC-V-detection.patch
+
+  [ Lukas Märdian ]
+  * Add full boot order support on s390x (LP: #2051239)
+    - d/p/u/lp2051239/1-qemu-capabilities-Add-QEMU_CAPS_VIRTIO_CCW_DEVICE.patch
+    - d/p/u/lp2051239/2-qemu-command-add-multi-boot-device-support-on-s39.patch
+  * apparmor: Allow SGX if configured (LP: #2100024)
+    - d/p/u-aa/lp-2100024-Allow-SGX-if-configured.patch
+
+ -- Lukas Märdian <slyon@ubuntu.com>  Thu, 13 Mar 2025 17:25:50 +0100
+
 libvirt (10.0.0-2ubuntu8.6) noble; urgency=medium
 
   - d/p/u/lp-2084136-fix-get-number-block-io-throttle-params.patch:
