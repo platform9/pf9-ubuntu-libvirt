@@ -28,3 +28,4 @@ ubuntu-aa/allow-more-paths-for-qemu-bridge-helper.patch
 CVE-2024-8235.patch
 ubuntu/lp-2083986-drop-vmx-from-migratable-cpu-when-origCPU-set.patch
 ubuntu-aa/virt-aa-helper-allow-riscv64-EDK-II.patch
+ubuntu-aa/lp-2100024-Allow-SGX-if-configured.patch

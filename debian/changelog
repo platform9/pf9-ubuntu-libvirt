@@ -8,8 +8,10 @@ libvirt (10.6.0-1ubuntu3.3) oracular; urgency=medium
   * Add full boot order support on s390x (LP: #2051239)
     - d/p/u/lp2051239/1-qemu-capabilities-Add-QEMU_CAPS_VIRTIO_CCW_DEVICE.patch
     - d/p/u/lp2051239/2-qemu-command-add-multi-boot-device-support-on-s39.patch
+  * apparmor: Allow SGX if configured (LP: #2100024)
+    - d/p/u-aa/lp-2100024-Allow-SGX-if-configured.patch
 
- -- Lukas Märdian <slyon@ubuntu.com>  Wed, 12 Mar 2025 09:30:50 +0100
+ -- Lukas Märdian <slyon@ubuntu.com>  Thu, 13 Mar 2025 17:24:38 +0100
 
 libvirt (10.6.0-1ubuntu3.2) oracular; urgency=medium
 
