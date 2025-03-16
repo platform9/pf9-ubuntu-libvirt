@@ -1,3 +1,9 @@
+libvirt (11.0.0-2ubuntu5) plucky; urgency=medium
+
+  * Rebuild against latest xen
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Sun, 16 Mar 2025 08:16:05 -0400
+
 libvirt (11.0.0-2ubuntu4) plucky; urgency=medium
 
   * apparmor: Allow SGX if configured (LP: #2100024)
