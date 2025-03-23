@@ -117,7 +117,6 @@ Package: libvirt-login-shell
 Section: admin
 Architecture: linux-any
 Depends:
- libvirt-clients (= ${binary:Version}),
  libvirt-common (= ${binary:Version}),
  libvirt-daemon-driver-lxc (= ${binary:Version}),
  libvirt0 (= ${binary:Version}),
@@ -149,7 +148,6 @@ Depends:
  ${shlibs:Depends},
 Recommends:
  libvirt-daemon-driver-interface (= ${binary:Version}),
- libvirt-daemon-driver-lxc (= ${binary:Version}) [linux-any],
  libvirt-daemon-driver-network (= ${binary:Version}),
  libvirt-daemon-driver-nodedev (= ${binary:Version}),
  libvirt-daemon-driver-nwfilter (= ${binary:Version}),
@@ -161,16 +159,16 @@ Recommends:
  libvirt-daemon-driver-storage-logical (= ${binary:Version}),
  libvirt-daemon-driver-storage-mpath (= ${binary:Version}),
  libvirt-daemon-driver-storage-scsi (= ${binary:Version}),
- libvirt-daemon-driver-vbox (= ${binary:Version}) [${ARCHES_VBOX}],
- libvirt-daemon-driver-xen (= ${binary:Version}) [${ARCHES_XEN}],
  libvirt-daemon-lock (= ${binary:Version}),
  libvirt-daemon-plugin-lockd (= ${binary:Version}),
- libvirt-daemon-plugin-sanlock (= ${binary:Version}),
 Suggests:
+ libvirt-daemon-driver-lxc (= ${binary:Version}) [linux-any],
  libvirt-daemon-driver-storage-gluster (= ${binary:Version}) [${ARCHES_GLUSTER}],
  libvirt-daemon-driver-storage-iscsi-direct (= ${binary:Version}),
  libvirt-daemon-driver-storage-rbd (= ${binary:Version}) [${ARCHES_CEPH}],
  libvirt-daemon-driver-storage-zfs (= ${binary:Version}),
+ libvirt-daemon-driver-vbox (= ${binary:Version}) [${ARCHES_VBOX}],
+ libvirt-daemon-driver-xen (= ${binary:Version}) [${ARCHES_XEN}],
  libvirt-daemon-system (= ${binary:Version}),
 Conflicts:
  libvirt-daemon-system (<< 10.6.0-2~),
@@ -791,10 +789,6 @@ Depends:
  libvirt-daemon-log (= ${binary:Version}),
  libvirt0 (= ${binary:Version}),
  ${misc:Depends},
-Recommends:
- libvirt-daemon-driver-lxc (= ${binary:Version}) [linux-any],
- libvirt-daemon-driver-xen (= ${binary:Version}) [${ARCHES_XEN}],
- libvirt-daemon-lock (= ${binary:Version}),
 Description: Virtualization daemon typical deployment
  Libvirt is a C toolkit to interact with the virtualization capabilities
  of recent versions of Linux (and other OSes). The library aims at providing
@@ -826,12 +820,6 @@ Architecture: all
 Depends:
  libvirt-common (<< ${source:Version}.1~),
  libvirt-common (>= ${source:Version}),
- libvirt-daemon (<< ${source:Version}.1~),
- libvirt-daemon (>= ${source:Version}),
- libvirt-daemon-common (<< ${source:Version}.1~),
- libvirt-daemon-common (>= ${source:Version}),
- libvirt-daemon-log (<< ${source:Version}.1~),
- libvirt-daemon-log (>= ${source:Version}),
  libvirt-daemon-system (<< ${source:Version}.1~),
  libvirt-daemon-system (>= ${source:Version}),
  libvirt0 (<< ${source:Version}.1~),
