@@ -1,3 +1,18 @@
+libvirt (11.0.0-2ubuntu6) plucky; urgency=medium
+
+  * Fix potential issue in regard to conffile transfer on upgrades
+    (LP: #2105496) backported from 11.1.0-2.
+    It was intended to make upgrades smoother, but unfortunately
+    it caused serious issues in certain scenarios. Let dpkg's
+    built-in logic take care of everything instead
+    - d/snippets.sh: Drop custom conffile transfer logic
+    - d/control: Drop Recommends on non-QEMU hypervisor drivers
+    - d/*.postinst: delete now unused maintainer scripts
+    - d/NEWS: inform about the remaining drawbacks for awareness
+    - Thanks to Andrea Bolognani for the fix and Kevin Otte for reporting.
+
+ -- Christian Ehrhardt <christian.ehrhardt@canonical.com>  Mon, 31 Mar 2025 15:54:27 +0200
+
 libvirt (11.0.0-2ubuntu5) plucky; urgency=medium
 
   * Rebuild against latest xen
