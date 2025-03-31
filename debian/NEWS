@@ -1,4 +1,4 @@
-libvirt (11.1.0-2) experimental; urgency=medium
+libvirt (11.0.0-2ubuntu6) plucky; urgency=medium
 
   As part of the big package reorganization that has been
   implemented in libvirt 10.6.0-2, ownership of several conffiles
