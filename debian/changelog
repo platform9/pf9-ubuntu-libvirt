@@ -10,6 +10,7 @@ libvirt (11.0.0-2ubuntu6) plucky; urgency=medium
     - d/*.postinst: delete now unused maintainer scripts
     - d/NEWS: inform about the remaining drawbacks for awareness
     - Thanks to Andrea Bolognani for the fix and Kevin Otte for reporting.
+  * d/*(post|pre)(rm|inst), d/*.install: drop generated files
 
  -- Christian Ehrhardt <christian.ehrhardt@canonical.com>  Mon, 31 Mar 2025 15:54:27 +0200
 
