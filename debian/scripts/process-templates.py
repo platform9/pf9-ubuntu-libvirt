@@ -7,6 +7,15 @@ import sys
 from pathlib import Path
 
 
+COMMON_DESCRIPTION = """
+libvirt exposes a long-term stable API that can be used to interact with
+various hypervisors. Its architecture is highly modular, with most features
+implemented as optional drivers. It can be used from C as well as several
+other programming languages, and it forms the basis of virtualization
+solutions tailored for a range of use cases.
+"""
+
+
 def read_file(path):
     with open(path) as f:
         return f.read()
@@ -137,11 +146,24 @@ def load_snippets(path):
     return snippets
 
 
+def common_description():
+    desc = []
+
+    for line in COMMON_DESCRIPTION.split("\n"):
+        if line == "":
+            continue
+        desc.append(" " + line)
+
+    return "\n".join(desc).lstrip()
+
+
 def process_control(path, arches):
     output = read_file(path)
 
     for arch in arches:
         output = output.replace(arch, " ".join(arches[arch]))
+
+    output = output.replace("@COMMON_DESCRIPTION@", common_description())
 
     return output
 
