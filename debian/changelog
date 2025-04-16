@@ -1,3 +1,12 @@
+libvirt (11.0.0-2ubuntu6.1) plucky; urgency=medium
+
+  * d/control: Add Pre-Depends on libvirt-daemon-config-network, as
+    libvirt-daemon-driver-qemu can modify template data created by
+    libvirt-daemon-config-network's .postinst maintainer script.
+    (LP: #2107448)
+
+ -- Lukas Märdian <slyon@ubuntu.com>  Wed, 16 Apr 2025 10:19:03 +0200
+
 libvirt (11.0.0-2ubuntu6) plucky; urgency=medium
 
   * Fix potential issue in regard to conffile transfer on upgrades
