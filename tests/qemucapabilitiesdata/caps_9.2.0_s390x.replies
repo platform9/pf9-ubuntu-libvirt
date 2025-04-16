@@ -23907,6 +23907,10 @@
       "parent": "usb-serial-dev"
     },
     {
+      "name": "virtio-mem-ccw",
+      "parent": "virtio-md-ccw"
+    },
+    {
       "name": "z9EC.2-s390x-cpu",
       "parent": "s390x-cpu"
     },
