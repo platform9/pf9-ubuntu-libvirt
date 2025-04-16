@@ -277,6 +277,8 @@ Package: libvirt-daemon-driver-qemu
 Section: admin
 Architecture: ${ARCHES_QEMU}
 Multi-Arch: no
+Pre-Depends:
+ libvirt-daemon-config-network,
 Depends:
  adduser,
  libvirt-common (= ${binary:Version}),
