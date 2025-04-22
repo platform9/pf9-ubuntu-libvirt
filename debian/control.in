@@ -44,7 +44,7 @@ Build-Depends:
  libtasn1-6-dev,
  libtirpc-dev,
  libudev-dev [linux-any],
- libwireshark-dev [linux-any],
+ libwireshark-dev [${ARCHES_WIRESHARK}],
  libxen-dev [${ARCHES_XEN}],
  libxml2-dev,
  libxml2-utils,
@@ -706,7 +706,7 @@ Homepage: https://libvirt.org/kbase/locking-sanlock.html
 
 Package: libvirt-daemon-system
 Section: admin
-Architecture: linux-any
+Architecture: ${ARCHES_QEMU}
 Depends:
  libvirt-clients (= ${binary:Version}),
  libvirt-common (= ${binary:Version}),
@@ -885,7 +885,7 @@ Homepage: https://libvirt.org/ssh-proxy.html
 
 Package: libvirt-wireshark
 Section: admin
-Architecture: linux-any
+Architecture: ${ARCHES_WIRESHARK}
 Multi-Arch: same
 Depends:
  libvirt-common (= ${binary:Version}),
