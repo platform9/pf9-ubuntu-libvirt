@@ -13,6 +13,10 @@
 # include "virstring.h"
 # include "virfilecache.h"
 # include "virutil.h"
+# include "virtpm.h"
+
+# include <sys/types.h>
+# include <fcntl.h>
 
 # define VIR_FROM_THIS VIR_FROM_QEMU
 
@@ -121,6 +125,13 @@ virFindFileInPath(const char *file)
      * an error in such a case
      */
     return NULL;
+}
+
+
+/* Enough to tell capabilities code that swtpm is usable */
+bool virTPMHasSwtpm(void)
+{
+    return true;
 }
 
 
