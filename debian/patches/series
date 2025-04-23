@@ -79,3 +79,4 @@ ubuntu/lp2059272-qemu-Fix-potential-crash-during-driver-cleanup.patch
 CVE-2024-1441.patch
 CVE-2024-2494.patch
 CVE-2024-2496.patch
+ubuntu/lp2106812-cpu_map-Drop-mpx-from-x86-cpu-models.patch

@@ -1,3 +1,14 @@
+libvirt (8.0.0-1ubuntu7.12) jammy; urgency=medium
+
+  * d/p/u/lp2106812-cpu_map-Drop-mpx-from-x86-cpu-models.patch:
+    Memory protection extensions (MPX) were introduced in Intel Skylake
+    generation CPUs and provided hardware support for bound checking. This
+    feature will not be supported in Intel CPUs beginning with the Ice Lake
+    generation. Remove missing mpx feature so that libvirts detects correctly
+    CPU models (Icelake, ..) instead of the old Blackwell (LP: #2106812)
+
+ -- Hector Cao <hector.cao@canonical.com>  Wed, 23 Apr 2025 03:41:12 +0200
+
 libvirt (8.0.0-1ubuntu7.11) jammy; urgency=medium
 
   * d/p/u/lp-2077336-drop-tpm-tis-arch-validation-*.patch: Drop tpm-tis

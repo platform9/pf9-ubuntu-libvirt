@@ -1,0 +1,1005 @@
+Author: Tim Wiederhake <twiederh@redhat.com>
+Date: Wed, 23 Apr 2025 03:37:07 +0200
+Subject: [PATCH] cpu_map: Drop 'mpx' from x86 cpu models
+Origin: backport, https://gitlab.com/libvirt/libvirt/-/commit/fa5459517848f333743c771e90eb01faeced3dae
+Bug-Ubuntu: https://bugs.launchpad.net/bugs/2106812
+Applied-Upstream: 10.4
+
+The mpx feature was removed from the corresponding qemu cpu models.
+With mpx in the libvirt cpu models, libvirt believes the feature
+to be implicitly enabled when creating qemu VMs, while in fact it is
+disabled.
+
+This became an issue when commit 94eacd5a introduced new vmx-*
+features, of which some are dependent on mpx (see "feature_dependencies"
+table in qemu target/i386/cpu.c), e.g. vmx-exit-clear-bndcfgs and
+vmx-entry-load-bndcfgs. These features cannot be enabled by qemu
+without also mpx being enabled, leading to the error message
+
+    error: Failed to create domain from testdomain.xml
+    error: operation failed: guest CPU doesn't match
+    specification: missing features: mpx,vmx-exit-clear-bndcfgs,
+    vmx-entry-load-bndcfgs
+
+when trying to create a VM with a "host-model" cpu on a host that
+does support mpx and the mentioned vmx-* features:
+
+    <domain>
+      ...
+      <cpu mode='host-model' check='full' />
+      ...
+    </domain>
+
+Resolve the issue by removing mpx from libvirt's cpu models as well.
+
+Signed-off-by: Hector Cao <hector.cao@canonical.com>
+---
+ src/cpu_map/x86_Cascadelake-Server-noTSX.xml                         | 2 +-
+ src/cpu_map/x86_Cascadelake-Server.xml                               | 2 +-
+ src/cpu_map/x86_Icelake-Server-noTSX.xml                             | 2 +-
+ src/cpu_map/x86_Icelake-Server.xml                                   | 2 +-
+ src/cpu_map/x86_Skylake-Client-IBRS.xml                              | 2 +-
+ src/cpu_map/x86_Skylake-Client-noTSX-IBRS.xml                        | 2 +-
+ src/cpu_map/x86_Skylake-Client.xml                                   | 2 +-
+ src/cpu_map/x86_Skylake-Server-IBRS.xml                              | 2 +-
+ src/cpu_map/x86_Skylake-Server-noTSX-IBRS.xml                        | 2 +-
+ src/cpu_map/x86_Skylake-Server.xml                                   | 2 +-
+ tests/cputestdata/x86_64-cpuid-Core-i5-6600-guest.xml                | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i5-6600-host.xml                 | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i5-6600-json.xml                 | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-7600U-guest.xml               | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-7600U-host.xml                | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-7600U-json.xml                | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-7700-guest.xml                | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-7700-host.xml                 | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-7700-json.xml                 | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-8550U-guest.xml               | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-8550U-host.xml                | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-8550U-json.xml                | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-8700-guest.xml                | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-8700-host.xml                 | 1 +
+ tests/cputestdata/x86_64-cpuid-Core-i7-8700-json.xml                 | 1 +
+ tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-guest.xml             | 1 +
+ tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-host.xml              | 1 +
+ tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-json.xml              | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-guest.xml             | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-host.xml              | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-json.xml              | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-guest.xml             | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-host.xml              | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-json.xml              | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-guest.xml              | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-host.xml               | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-json.xml               | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-guest.xml              | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-host.xml               | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-json.xml               | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-guest.xml              | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-host.xml               | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-json.xml               | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-guest.xml          | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-host.xml           | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-json.xml           | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-guest.xml          | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-host.xml           | 1 +
+ tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-json.xml           | 1 +
+ tests/domaincapsdata/qemu_2.11.0-q35.x86_64.xml                      | 1 +
+ tests/domaincapsdata/qemu_2.11.0.x86_64.xml                          | 1 +
+ tests/domaincapsdata/qemu_3.0.0-q35.x86_64.xml                       | 1 +
+ tests/domaincapsdata/qemu_3.0.0.x86_64.xml                           | 1 +
+ tests/domaincapsdata/qemu_3.1.0-q35.x86_64.xml                       | 1 +
+ tests/domaincapsdata/qemu_3.1.0.x86_64.xml                           | 1 +
+ tests/domaincapsdata/qemu_4.0.0-q35.x86_64.xml                       | 1 +
+ tests/domaincapsdata/qemu_4.0.0.x86_64.xml                           | 1 +
+ tests/domaincapsdata/qemu_4.1.0-q35.x86_64.xml                       | 1 +
+ tests/domaincapsdata/qemu_4.1.0.x86_64.xml                           | 1 +
+ tests/domaincapsdata/qemu_4.2.0-q35.x86_64.xml                       | 1 +
+ tests/domaincapsdata/qemu_4.2.0.x86_64.xml                           | 1 +
+ tests/domaincapsdata/qemu_5.0.0-q35.x86_64.xml                       | 1 +
+ tests/domaincapsdata/qemu_5.0.0.x86_64.xml                           | 1 +
+ tests/qemuxml2argvdata/cpu-Icelake-Server-pconfig.x86_64-3.1.0.args  | 2 +-
+ tests/qemuxml2argvdata/cpu-Icelake-Server-pconfig.x86_64-latest.args | 2 +-
+ tests/qemuxml2argvdata/cpu-host-model.x86_64-2.11.0.args             | 2 +-
+ tests/qemuxml2argvdata/cpu-host-model.x86_64-3.0.0.args              | 2 +-
+ tests/qemuxml2argvdata/cpu-host-model.x86_64-3.1.0.args              | 2 +-
+ tests/qemuxml2argvdata/cpu-host-model.x86_64-4.0.0.args              | 2 +-
+ tests/qemuxml2argvdata/cpu-host-model.x86_64-4.1.0.args              | 2 +-
+ tests/qemuxml2argvdata/cpu-host-model.x86_64-4.2.0.args              | 2 +-
+ tests/qemuxml2argvdata/cpu-host-model.x86_64-5.0.0.args              | 2 +-
+ tests/qemuxml2argvdata/cpu-tsc-frequency.x86_64-4.0.0.args           | 2 +-
+ 73 files changed, 73 insertions(+), 20 deletions(-)
+
+diff --git a/src/cpu_map/x86_Cascadelake-Server-noTSX.xml b/src/cpu_map/x86_Cascadelake-Server-noTSX.xml
+index bfd4629..c669f8b 100644
+--- a/src/cpu_map/x86_Cascadelake-Server-noTSX.xml
++++ b/src/cpu_map/x86_Cascadelake-Server-noTSX.xml
+@@ -39,7 +39,7 @@
+     <feature name='mce'/>
+     <feature name='mmx'/>
+     <feature name='movbe'/>
+-    <feature name='mpx'/>
++    <feature name='mpx' removed='yes'/>
+     <feature name='msr'/>
+     <feature name='mtrr'/>
+     <feature name='nx'/>
+diff --git a/src/cpu_map/x86_Cascadelake-Server.xml b/src/cpu_map/x86_Cascadelake-Server.xml
+index 335e9cb..75947ad 100644
+--- a/src/cpu_map/x86_Cascadelake-Server.xml
++++ b/src/cpu_map/x86_Cascadelake-Server.xml
+@@ -40,7 +40,7 @@
+     <feature name='mce'/>
+     <feature name='mmx'/>
+     <feature name='movbe'/>
+-    <feature name='mpx'/>
++    <feature name='mpx' removed='yes'/>
+     <feature name='msr'/>
+     <feature name='mtrr'/>
+     <feature name='nx'/>
+diff --git a/src/cpu_map/x86_Icelake-Server-noTSX.xml b/src/cpu_map/x86_Icelake-Server-noTSX.xml
+index 7c9c32c..fd8705f 100644
+--- a/src/cpu_map/x86_Icelake-Server-noTSX.xml
++++ b/src/cpu_map/x86_Icelake-Server-noTSX.xml
+@@ -46,7 +46,7 @@
+     <feature name='mce'/>
+     <feature name='mmx'/>
+     <feature name='movbe'/>
+-    <feature name='mpx'/>
++    <feature name='mpx' removed='yes'/>
+     <feature name='msr'/>
+     <feature name='mtrr'/>
+     <feature name='nx'/>
+diff --git a/src/cpu_map/x86_Icelake-Server.xml b/src/cpu_map/x86_Icelake-Server.xml
+index b4685be..d7b0e36 100644
+--- a/src/cpu_map/x86_Icelake-Server.xml
++++ b/src/cpu_map/x86_Icelake-Server.xml
+@@ -47,7 +47,7 @@
+     <feature name='mce'/>
+     <feature name='mmx'/>
+     <feature name='movbe'/>
+-    <feature name='mpx'/>
++    <feature name='mpx' removed='yes'/>
+     <feature name='msr'/>
+     <feature name='mtrr'/>
+     <feature name='nx'/>
+diff --git a/src/cpu_map/x86_Skylake-Client-IBRS.xml b/src/cpu_map/x86_Skylake-Client-IBRS.xml
+index 5709e7c..2d0a9ef 100644
+--- a/src/cpu_map/x86_Skylake-Client-IBRS.xml
++++ b/src/cpu_map/x86_Skylake-Client-IBRS.xml
+@@ -37,7 +37,7 @@
+     <feature name='mce'/>
+     <feature name='mmx'/>
+     <feature name='movbe'/>
+-    <feature name='mpx'/>
++    <feature name='mpx' removed='yes'/>
+     <feature name='msr'/>
+     <feature name='mtrr'/>
+     <feature name='nx'/>
+diff --git a/src/cpu_map/x86_Skylake-Client-noTSX-IBRS.xml b/src/cpu_map/x86_Skylake-Client-noTSX-IBRS.xml
+index ffba345..855c93e 100644
+--- a/src/cpu_map/x86_Skylake-Client-noTSX-IBRS.xml
++++ b/src/cpu_map/x86_Skylake-Client-noTSX-IBRS.xml
+@@ -36,7 +36,7 @@
+     <feature name='mce'/>
+     <feature name='mmx'/>
+     <feature name='movbe'/>
+-    <feature name='mpx'/>
++    <feature name='mpx' removed='yes'/>
+     <feature name='msr'/>
+     <feature name='mtrr'/>
+     <feature name='nx'/>
+diff --git a/src/cpu_map/x86_Skylake-Client.xml b/src/cpu_map/x86_Skylake-Client.xml
+index 14cd57e..b0d0cdf 100644
+--- a/src/cpu_map/x86_Skylake-Client.xml
++++ b/src/cpu_map/x86_Skylake-Client.xml
+@@ -37,7 +37,7 @@
+     <feature name='mce'/>
+     <feature name='mmx'/>
+     <feature name='movbe'/>
+-    <feature name='mpx'/>
++    <feature name='mpx' removed='yes'/>
+     <feature name='msr'/>
+     <feature name='mtrr'/>
+     <feature name='nx'/>
+diff --git a/src/cpu_map/x86_Skylake-Server-IBRS.xml b/src/cpu_map/x86_Skylake-Server-IBRS.xml
+index 9fb3488..44c1eeb 100644
+--- a/src/cpu_map/x86_Skylake-Server-IBRS.xml
++++ b/src/cpu_map/x86_Skylake-Server-IBRS.xml
+@@ -38,7 +38,7 @@
+     <feature name='mce'/>
+     <feature name='mmx'/>
+     <feature name='movbe'/>
+-    <feature name='mpx'/>
++    <feature name='mpx' removed='yes'/>
+     <feature name='msr'/>
+     <feature name='mtrr'/>
+     <feature name='nx'/>
+diff --git a/src/cpu_map/x86_Skylake-Server-noTSX-IBRS.xml b/src/cpu_map/x86_Skylake-Server-noTSX-IBRS.xml
+index c162c0a..7febb14 100644
+--- a/src/cpu_map/x86_Skylake-Server-noTSX-IBRS.xml
++++ b/src/cpu_map/x86_Skylake-Server-noTSX-IBRS.xml
+@@ -37,7 +37,7 @@
+     <feature name='mce'/>
+     <feature name='mmx'/>
+     <feature name='movbe'/>
+-    <feature name='mpx'/>
++    <feature name='mpx' removed='yes'/>
+     <feature name='msr'/>
+     <feature name='mtrr'/>
+     <feature name='nx'/>
+diff --git a/src/cpu_map/x86_Skylake-Server.xml b/src/cpu_map/x86_Skylake-Server.xml
+index e022d94..bc3eef8 100644
+--- a/src/cpu_map/x86_Skylake-Server.xml
++++ b/src/cpu_map/x86_Skylake-Server.xml
+@@ -38,7 +38,7 @@
+     <feature name='mce'/>
+     <feature name='mmx'/>
+     <feature name='movbe'/>
+-    <feature name='mpx'/>
++    <feature name='mpx' removed='yes'/>
+     <feature name='msr'/>
+     <feature name='mtrr'/>
+     <feature name='nx'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i5-6600-guest.xml b/tests/cputestdata/x86_64-cpuid-Core-i5-6600-guest.xml
+index 5777a0b..823494a 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i5-6600-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i5-6600-guest.xml
+@@ -18,6 +18,7 @@
+   <feature policy='require' name='pdcm'/>
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='xsaves'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i5-6600-host.xml b/tests/cputestdata/x86_64-cpuid-Core-i5-6600-host.xml
+index faaa07f..996f775 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i5-6600-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i5-6600-host.xml
+@@ -19,6 +19,7 @@
+   <feature name='pdcm'/>
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
++  <feature name='mpx'/>
+   <feature name='clflushopt'/>
+   <feature name='intel-pt'/>
+   <feature name='xsaves'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i5-6600-json.xml b/tests/cputestdata/x86_64-cpuid-Core-i5-6600-json.xml
+index 61a5221..46111d8 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i5-6600-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i5-6600-json.xml
+@@ -4,6 +4,7 @@
+   <feature policy='require' name='ss'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='xsaves'/>
+   <feature policy='require' name='pdpe1gb'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-guest.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-guest.xml
+index 5cf7778..fab561f 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-guest.xml
+@@ -19,6 +19,7 @@
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='sgx'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='stibp'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-host.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-host.xml
+index 3c285c3..36115aa 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-host.xml
+@@ -20,6 +20,7 @@
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
+   <feature name='sgx'/>
++  <feature name='mpx'/>
+   <feature name='clflushopt'/>
+   <feature name='intel-pt'/>
+   <feature name='stibp'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-json.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-json.xml
+index 6900814..068ea0f 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-7600U-json.xml
+@@ -5,6 +5,7 @@
+   <feature policy='require' name='vmx'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='umip'/>
+   <feature policy='require' name='ssbd'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-7700-guest.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-7700-guest.xml
+index 60bace9..4f5c410 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-7700-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-7700-guest.xml
+@@ -19,6 +19,7 @@
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='sgx'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='xsaves'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-7700-host.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-7700-host.xml
+index 72da16b..1f0fa6d 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-7700-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-7700-host.xml
+@@ -20,6 +20,7 @@
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
+   <feature name='sgx'/>
++  <feature name='mpx'/>
+   <feature name='clflushopt'/>
+   <feature name='intel-pt'/>
+   <feature name='xsaves'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-7700-json.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-7700-json.xml
+index 12424bc..cbdde0f 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-7700-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-7700-json.xml
+@@ -4,6 +4,7 @@
+   <feature policy='require' name='ss'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='pdpe1gb'/>
+ </cpu>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-guest.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-guest.xml
+index 1d93d13..b9c65d0 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-guest.xml
+@@ -18,6 +18,7 @@
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='sgx'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='md-clear'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-host.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-host.xml
+index aa8e514..c268f8c 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-host.xml
+@@ -19,6 +19,7 @@
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
+   <feature name='sgx'/>
++  <feature name='mpx'/>
+   <feature name='clflushopt'/>
+   <feature name='intel-pt'/>
+   <feature name='md-clear'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-json.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-json.xml
+index 4774d39..14d2e64 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-8550U-json.xml
+@@ -5,6 +5,7 @@
+   <feature policy='require' name='vmx'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='umip'/>
+   <feature policy='require' name='md-clear'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-8700-guest.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-8700-guest.xml
+index 9987470..9936bd3 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-8700-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-8700-guest.xml
+@@ -19,6 +19,7 @@
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='sgx'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='sgxlc'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-8700-host.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-8700-host.xml
+index ed19349..7f5e6c6 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-8700-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-8700-host.xml
+@@ -20,6 +20,7 @@
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
+   <feature name='sgx'/>
++  <feature name='mpx'/>
+   <feature name='clflushopt'/>
+   <feature name='intel-pt'/>
+   <feature name='sgxlc'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Core-i7-8700-json.xml b/tests/cputestdata/x86_64-cpuid-Core-i7-8700-json.xml
+index fd7539f..a6f64f2 100644
+--- a/tests/cputestdata/x86_64-cpuid-Core-i7-8700-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Core-i7-8700-json.xml
+@@ -4,6 +4,7 @@
+   <feature policy='require' name='ss'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='umip'/>
+   <feature policy='require' name='ssbd'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-guest.xml b/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-guest.xml
+index 13147e3..ce0d2cba 100644
+--- a/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-guest.xml
+@@ -21,6 +21,7 @@
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='sgx'/>
+   <feature policy='require' name='cmt'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='avx512ifma'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='sha-ni'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-host.xml b/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-host.xml
+index 1d1b776..38d97ce 100644
+--- a/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-host.xml
+@@ -22,6 +22,7 @@
+   <feature name='tsc_adjust'/>
+   <feature name='sgx'/>
+   <feature name='cmt'/>
++  <feature name='mpx'/>
+   <feature name='avx512ifma'/>
+   <feature name='intel-pt'/>
+   <feature name='sha-ni'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-json.xml b/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-json.xml
+index ada11d2..7f2ca1c 100644
+--- a/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Ice-Lake-Server-json.xml
+@@ -4,6 +4,7 @@
+   <feature policy='require' name='ss'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='avx512ifma'/>
+   <feature policy='require' name='sha-ni'/>
+   <feature policy='require' name='stibp'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-guest.xml b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-guest.xml
+index 7555bc0..ea1991d 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-guest.xml
+@@ -19,6 +19,7 @@
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='sgx'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='md-clear'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-host.xml b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-host.xml
+index 7baa1ae..9c650d7 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-host.xml
+@@ -20,6 +20,7 @@
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
+   <feature name='sgx'/>
++  <feature name='mpx'/>
+   <feature name='clflushopt'/>
+   <feature name='intel-pt'/>
+   <feature name='md-clear'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-json.xml b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-json.xml
+index a559127..624fb46 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1225-v5-json.xml
+@@ -4,6 +4,7 @@
+   <feature policy='require' name='ss'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='md-clear'/>
+   <feature policy='require' name='stibp'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-guest.xml b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-guest.xml
+index 60bace9..4f5c410 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-guest.xml
+@@ -19,6 +19,7 @@
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='sgx'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='xsaves'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-host.xml b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-host.xml
+index 72da16b..1f0fa6d 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-host.xml
+@@ -20,6 +20,7 @@
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
+   <feature name='sgx'/>
++  <feature name='mpx'/>
+   <feature name='clflushopt'/>
+   <feature name='intel-pt'/>
+   <feature name='xsaves'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-json.xml b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-json.xml
+index ad98679..3558b9e 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-E3-1245-v5-json.xml
+@@ -5,6 +5,7 @@
+   <feature policy='require' name='vmx'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='xsaves'/>
+   <feature policy='require' name='pdpe1gb'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-guest.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-guest.xml
+index 8f014f6..9947d3e 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-guest.xml
+@@ -20,6 +20,7 @@
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='cmt'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='pku'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-host.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-host.xml
+index 9de76fd..e65bd4b 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-host.xml
+@@ -21,6 +21,7 @@
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
+   <feature name='cmt'/>
++  <feature name='mpx'/>
+   <feature name='clflushopt'/>
+   <feature name='intel-pt'/>
+   <feature name='pku'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-json.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-json.xml
+index 7c7e95c..8731e9f 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-5115-json.xml
+@@ -4,5 +4,6 @@
+   <feature policy='require' name='ss'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+ </cpu>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-guest.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-guest.xml
+index c21cb1e..36db5ac 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-guest.xml
+@@ -20,6 +20,7 @@
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='cmt'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='pku'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-host.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-host.xml
+index 207e9e0..77a33f2 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-host.xml
+@@ -21,6 +21,7 @@
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
+   <feature name='cmt'/>
++  <feature name='mpx'/>
+   <feature name='clflushopt'/>
+   <feature name='intel-pt'/>
+   <feature name='pku'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-json.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-json.xml
+index b482043..91f82bc 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6130-json.xml
+@@ -5,6 +5,7 @@
+   <feature policy='require' name='vmx'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='umip'/>
+   <feature policy='require' name='pku'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-guest.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-guest.xml
+index f31ca1f..5b5d0ad 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-guest.xml
+@@ -20,6 +20,7 @@
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='cmt'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='pku'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-host.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-host.xml
+index b18cedd..2ba3eb4 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-host.xml
+@@ -21,6 +21,7 @@
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
+   <feature name='cmt'/>
++  <feature name='mpx'/>
+   <feature name='clflushopt'/>
+   <feature name='intel-pt'/>
+   <feature name='pku'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-json.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-json.xml
+index 1dfad4a..20654cd 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Gold-6148-json.xml
+@@ -4,5 +4,6 @@
+   <feature policy='require' name='ss'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='clflushopt'/>
+ </cpu>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-guest.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-guest.xml
+index 988fb1d..55ceac9 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-guest.xml
+@@ -20,6 +20,7 @@
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='cmt'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='pku'/>
+   <feature policy='require' name='ospke'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-host.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-host.xml
+index fdeafc4..e7996b5 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-host.xml
+@@ -21,6 +21,7 @@
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
+   <feature name='cmt'/>
++  <feature name='mpx'/>
+   <feature name='intel-pt'/>
+   <feature name='pku'/>
+   <feature name='ospke'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-json.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-json.xml
+index 78863c6..921ff81 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-8268-json.xml
+@@ -4,6 +4,7 @@
+   <feature policy='require' name='ss'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='umip'/>
+   <feature policy='require' name='pku'/>
+   <feature policy='require' name='xsaves'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-guest.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-guest.xml
+index faabdde..097088b 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-guest.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-guest.xml
+@@ -20,6 +20,7 @@
+   <feature policy='require' name='osxsave'/>
+   <feature policy='require' name='tsc_adjust'/>
+   <feature policy='require' name='cmt'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='intel-pt'/>
+   <feature policy='require' name='pku'/>
+   <feature policy='require' name='ospke'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-host.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-host.xml
+index 01447f3..ecd96b0 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-host.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-host.xml
+@@ -21,6 +21,7 @@
+   <feature name='osxsave'/>
+   <feature name='tsc_adjust'/>
+   <feature name='cmt'/>
++  <feature name='mpx'/>
+   <feature name='intel-pt'/>
+   <feature name='pku'/>
+   <feature name='ospke'/>
+diff --git a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-json.xml b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-json.xml
+index 10c256e..f472bb0 100644
+--- a/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-json.xml
++++ b/tests/cputestdata/x86_64-cpuid-Xeon-Platinum-9242-json.xml
+@@ -5,6 +5,7 @@
+   <feature policy='require' name='vmx'/>
+   <feature policy='require' name='hypervisor'/>
+   <feature policy='require' name='tsc_adjust'/>
++  <feature policy='require' name='mpx'/>
+   <feature policy='require' name='umip'/>
+   <feature policy='require' name='pku'/>
+   <feature policy='require' name='md-clear'/>
+diff --git a/tests/domaincapsdata/qemu_2.11.0-q35.x86_64.xml b/tests/domaincapsdata/qemu_2.11.0-q35.x86_64.xml
+index ea9737d..28cf7b4 100644
+--- a/tests/domaincapsdata/qemu_2.11.0-q35.x86_64.xml
++++ b/tests/domaincapsdata/qemu_2.11.0-q35.x86_64.xml
+@@ -47,6 +47,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='xsaves'/>
+diff --git a/tests/domaincapsdata/qemu_2.11.0.x86_64.xml b/tests/domaincapsdata/qemu_2.11.0.x86_64.xml
+index 3a8aa2a..0055331 100644
+--- a/tests/domaincapsdata/qemu_2.11.0.x86_64.xml
++++ b/tests/domaincapsdata/qemu_2.11.0.x86_64.xml
+@@ -46,6 +46,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='xsaves'/>
+diff --git a/tests/domaincapsdata/qemu_3.0.0-q35.x86_64.xml b/tests/domaincapsdata/qemu_3.0.0-q35.x86_64.xml
+index 4f80439..1e1be9e 100644
+--- a/tests/domaincapsdata/qemu_3.0.0-q35.x86_64.xml
++++ b/tests/domaincapsdata/qemu_3.0.0-q35.x86_64.xml
+@@ -48,6 +48,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='xsaves'/>
+diff --git a/tests/domaincapsdata/qemu_3.0.0.x86_64.xml b/tests/domaincapsdata/qemu_3.0.0.x86_64.xml
+index 6507285..3473a91 100644
+--- a/tests/domaincapsdata/qemu_3.0.0.x86_64.xml
++++ b/tests/domaincapsdata/qemu_3.0.0.x86_64.xml
+@@ -47,6 +47,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='xsaves'/>
+diff --git a/tests/domaincapsdata/qemu_3.1.0-q35.x86_64.xml b/tests/domaincapsdata/qemu_3.1.0-q35.x86_64.xml
+index c4277c5..8e27a40 100644
+--- a/tests/domaincapsdata/qemu_3.1.0-q35.x86_64.xml
++++ b/tests/domaincapsdata/qemu_3.1.0-q35.x86_64.xml
+@@ -48,6 +48,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='arch-capabilities'/>
+diff --git a/tests/domaincapsdata/qemu_3.1.0.x86_64.xml b/tests/domaincapsdata/qemu_3.1.0.x86_64.xml
+index 6e3ddda..10eb986 100644
+--- a/tests/domaincapsdata/qemu_3.1.0.x86_64.xml
++++ b/tests/domaincapsdata/qemu_3.1.0.x86_64.xml
+@@ -47,6 +47,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='arch-capabilities'/>
+diff --git a/tests/domaincapsdata/qemu_4.0.0-q35.x86_64.xml b/tests/domaincapsdata/qemu_4.0.0-q35.x86_64.xml
+index 8f3911b..a60841e 100644
+--- a/tests/domaincapsdata/qemu_4.0.0-q35.x86_64.xml
++++ b/tests/domaincapsdata/qemu_4.0.0-q35.x86_64.xml
+@@ -48,6 +48,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='ssbd'/>
+diff --git a/tests/domaincapsdata/qemu_4.0.0.x86_64.xml b/tests/domaincapsdata/qemu_4.0.0.x86_64.xml
+index 24e732d..f74c049 100644
+--- a/tests/domaincapsdata/qemu_4.0.0.x86_64.xml
++++ b/tests/domaincapsdata/qemu_4.0.0.x86_64.xml
+@@ -47,6 +47,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='ssbd'/>
+diff --git a/tests/domaincapsdata/qemu_4.1.0-q35.x86_64.xml b/tests/domaincapsdata/qemu_4.1.0-q35.x86_64.xml
+index 3ee7fee..8f46385 100644
+--- a/tests/domaincapsdata/qemu_4.1.0-q35.x86_64.xml
++++ b/tests/domaincapsdata/qemu_4.1.0-q35.x86_64.xml
+@@ -48,6 +48,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='md-clear'/>
+diff --git a/tests/domaincapsdata/qemu_4.1.0.x86_64.xml b/tests/domaincapsdata/qemu_4.1.0.x86_64.xml
+index 0f1d398..3487215 100644
+--- a/tests/domaincapsdata/qemu_4.1.0.x86_64.xml
++++ b/tests/domaincapsdata/qemu_4.1.0.x86_64.xml
+@@ -47,6 +47,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='md-clear'/>
+diff --git a/tests/domaincapsdata/qemu_4.2.0-q35.x86_64.xml b/tests/domaincapsdata/qemu_4.2.0-q35.x86_64.xml
+index c8a77cd..ccf7778 100644
+--- a/tests/domaincapsdata/qemu_4.2.0-q35.x86_64.xml
++++ b/tests/domaincapsdata/qemu_4.2.0-q35.x86_64.xml
+@@ -48,6 +48,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='md-clear'/>
+diff --git a/tests/domaincapsdata/qemu_4.2.0.x86_64.xml b/tests/domaincapsdata/qemu_4.2.0.x86_64.xml
+index 6578fd0..06f4485 100644
+--- a/tests/domaincapsdata/qemu_4.2.0.x86_64.xml
++++ b/tests/domaincapsdata/qemu_4.2.0.x86_64.xml
+@@ -47,6 +47,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='md-clear'/>
+diff --git a/tests/domaincapsdata/qemu_5.0.0-q35.x86_64.xml b/tests/domaincapsdata/qemu_5.0.0-q35.x86_64.xml
+index 8a6797c..0a2a19c 100644
+--- a/tests/domaincapsdata/qemu_5.0.0-q35.x86_64.xml
++++ b/tests/domaincapsdata/qemu_5.0.0-q35.x86_64.xml
+@@ -48,6 +48,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='md-clear'/>
+diff --git a/tests/domaincapsdata/qemu_5.0.0.x86_64.xml b/tests/domaincapsdata/qemu_5.0.0.x86_64.xml
+index 51ca1d9..f91d20e 100644
+--- a/tests/domaincapsdata/qemu_5.0.0.x86_64.xml
++++ b/tests/domaincapsdata/qemu_5.0.0.x86_64.xml
+@@ -47,6 +47,7 @@
+       <feature policy='require' name='vmx'/>
+       <feature policy='require' name='hypervisor'/>
+       <feature policy='require' name='tsc_adjust'/>
++      <feature policy='require' name='mpx'/>
+       <feature policy='require' name='clflushopt'/>
+       <feature policy='require' name='umip'/>
+       <feature policy='require' name='md-clear'/>
+diff --git a/tests/qemuxml2argvdata/cpu-Icelake-Server-pconfig.x86_64-3.1.0.args b/tests/qemuxml2argvdata/cpu-Icelake-Server-pconfig.x86_64-3.1.0.args
+index 5c9a0fd..855e0b0 100644
+--- a/tests/qemuxml2argvdata/cpu-Icelake-Server-pconfig.x86_64-3.1.0.args
++++ b/tests/qemuxml2argvdata/cpu-Icelake-Server-pconfig.x86_64-3.1.0.args
+@@ -13,7 +13,7 @@ QEMU_AUDIO_DRV=none \
+ -object secret,id=masterKey0,format=raw,file=/tmp/lib/domain--1-test/master-key.aes \
+ -machine pc-i440fx-3.1,usb=off,dump-guest-core=off \
+ -accel kvm \
+--cpu Icelake-Server,pconfig=off,intel-pt=off \
++-cpu Icelake-Server,pconfig=off,intel-pt=off,mpx=off \
+ -m 214 \
+ -overcommit mem-lock=off \
+ -smp 1,sockets=1,cores=1,threads=1 \
+diff --git a/tests/qemuxml2argvdata/cpu-Icelake-Server-pconfig.x86_64-latest.args b/tests/qemuxml2argvdata/cpu-Icelake-Server-pconfig.x86_64-latest.args
+index 604bd90..01d94a5 100644
+--- a/tests/qemuxml2argvdata/cpu-Icelake-Server-pconfig.x86_64-latest.args
++++ b/tests/qemuxml2argvdata/cpu-Icelake-Server-pconfig.x86_64-latest.args
+@@ -12,7 +12,7 @@ XDG_CONFIG_HOME=/tmp/lib/domain--1-test/.config \
+ -object '{"qom-type":"secret","id":"masterKey0","format":"raw","file":"/tmp/lib/domain--1-test/master-key.aes"}' \
+ -machine pc,usb=off,dump-guest-core=off,memory-backend=pc.ram \
+ -accel kvm \
+--cpu Icelake-Server,intel-pt=off \
++-cpu Icelake-Server,intel-pt=off,mpx=off \
+ -m 214 \
+ -object '{"qom-type":"memory-backend-ram","id":"pc.ram","size":224395264}' \
+ -overcommit mem-lock=off \
+diff --git a/tests/qemuxml2argvdata/cpu-host-model.x86_64-2.11.0.args b/tests/qemuxml2argvdata/cpu-host-model.x86_64-2.11.0.args
+index 2d74495..e3498fe 100644
+--- a/tests/qemuxml2argvdata/cpu-host-model.x86_64-2.11.0.args
++++ b/tests/qemuxml2argvdata/cpu-host-model.x86_64-2.11.0.args
+@@ -13,7 +13,7 @@ QEMU_AUDIO_DRV=none \
+ -object secret,id=masterKey0,format=raw,file=/tmp/lib/domain--1-QEMUGuest1/master-key.aes \
+ -machine pc-q35-2.11,usb=off,dump-guest-core=off \
+ -accel kvm \
+--cpu Skylake-Client,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,clflushopt=on,umip=on,xsaves=on,pdpe1gb=on \
++-cpu Skylake-Client,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,mpx=on,clflushopt=on,umip=on,xsaves=on,pdpe1gb=on \
+ -m 214 \
+ -realtime mlock=off \
+ -smp 1,sockets=1,cores=1,threads=1 \
+diff --git a/tests/qemuxml2argvdata/cpu-host-model.x86_64-3.0.0.args b/tests/qemuxml2argvdata/cpu-host-model.x86_64-3.0.0.args
+index 10deeac..2242538 100644
+--- a/tests/qemuxml2argvdata/cpu-host-model.x86_64-3.0.0.args
++++ b/tests/qemuxml2argvdata/cpu-host-model.x86_64-3.0.0.args
+@@ -13,7 +13,7 @@ QEMU_AUDIO_DRV=none \
+ -object secret,id=masterKey0,format=raw,file=/tmp/lib/domain--1-QEMUGuest1/master-key.aes \
+ -machine pc-q35-3.0,usb=off,dump-guest-core=off \
+ -accel kvm \
+--cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,clflushopt=on,umip=on,xsaves=on,pdpe1gb=on,topoext=on \
++-cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,mpx=on,clflushopt=on,umip=on,xsaves=on,pdpe1gb=on,topoext=on \
+ -m 214 \
+ -realtime mlock=off \
+ -smp 1,sockets=1,cores=1,threads=1 \
+diff --git a/tests/qemuxml2argvdata/cpu-host-model.x86_64-3.1.0.args b/tests/qemuxml2argvdata/cpu-host-model.x86_64-3.1.0.args
+index f7e48be..ab29c6b 100644
+--- a/tests/qemuxml2argvdata/cpu-host-model.x86_64-3.1.0.args
++++ b/tests/qemuxml2argvdata/cpu-host-model.x86_64-3.1.0.args
+@@ -13,7 +13,7 @@ QEMU_AUDIO_DRV=none \
+ -object secret,id=masterKey0,format=raw,file=/tmp/lib/domain--1-QEMUGuest1/master-key.aes \
+ -machine pc-q35-3.1,usb=off,dump-guest-core=off \
+ -accel kvm \
+--cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,clflushopt=on,umip=on,xsaves=on,pdpe1gb=on \
++-cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,mpx=on,clflushopt=on,umip=on,xsaves=on,pdpe1gb=on \
+ -m 214 \
+ -overcommit mem-lock=off \
+ -smp 1,sockets=1,cores=1,threads=1 \
+diff --git a/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.0.0.args b/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.0.0.args
+index 4c7fcf8..01ac5c6 100644
+--- a/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.0.0.args
++++ b/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.0.0.args
+@@ -13,7 +13,7 @@ QEMU_AUDIO_DRV=none \
+ -object secret,id=masterKey0,format=raw,file=/tmp/lib/domain--1-QEMUGuest1/master-key.aes \
+ -machine pc-q35-4.0,usb=off,dump-guest-core=off \
+ -accel kvm \
+--cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,clflushopt=on,umip=on,ssbd=on,xsaves=on,pdpe1gb=on \
++-cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,mpx=on,clflushopt=on,umip=on,ssbd=on,xsaves=on,pdpe1gb=on \
+ -m 214 \
+ -overcommit mem-lock=off \
+ -smp 1,sockets=1,cores=1,threads=1 \
+diff --git a/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.1.0.args b/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.1.0.args
+index 8e12656..c589601 100644
+--- a/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.1.0.args
++++ b/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.1.0.args
+@@ -13,7 +13,7 @@ QEMU_AUDIO_DRV=none \
+ -object secret,id=masterKey0,format=raw,file=/tmp/lib/domain--1-QEMUGuest1/master-key.aes \
+ -machine pc-q35-4.1,usb=off,dump-guest-core=off \
+ -accel kvm \
+--cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,clflushopt=on,umip=on,md-clear=on,stibp=on,arch-capabilities=on,ssbd=on,xsaves=on,pdpe1gb=on,skip-l1dfl-vmentry=on \
++-cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,mpx=on,clflushopt=on,umip=on,md-clear=on,stibp=on,arch-capabilities=on,ssbd=on,xsaves=on,pdpe1gb=on,skip-l1dfl-vmentry=on \
+ -m 214 \
+ -overcommit mem-lock=off \
+ -smp 1,sockets=1,cores=1,threads=1 \
+diff --git a/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.2.0.args b/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.2.0.args
+index 4b2b55b..346b778 100644
+--- a/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.2.0.args
++++ b/tests/qemuxml2argvdata/cpu-host-model.x86_64-4.2.0.args
+@@ -12,7 +12,7 @@ XDG_CONFIG_HOME=/tmp/lib/domain--1-QEMUGuest1/.config \
+ -object secret,id=masterKey0,format=raw,file=/tmp/lib/domain--1-QEMUGuest1/master-key.aes \
+ -machine pc-q35-4.2,usb=off,dump-guest-core=off \
+ -accel kvm \
+--cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,clflushopt=on,umip=on,md-clear=on,stibp=on,arch-capabilities=on,ssbd=on,xsaves=on,pdpe1gb=on,skip-l1dfl-vmentry=on,pschange-mc-no=on \
++-cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,mpx=on,clflushopt=on,umip=on,md-clear=on,stibp=on,arch-capabilities=on,ssbd=on,xsaves=on,pdpe1gb=on,skip-l1dfl-vmentry=on,pschange-mc-no=on \
+ -m 214 \
+ -overcommit mem-lock=off \
+ -smp 1,sockets=1,cores=1,threads=1 \
+diff --git a/tests/qemuxml2argvdata/cpu-host-model.x86_64-5.0.0.args b/tests/qemuxml2argvdata/cpu-host-model.x86_64-5.0.0.args
+index 2ea818c..7a09845 100644
+--- a/tests/qemuxml2argvdata/cpu-host-model.x86_64-5.0.0.args
++++ b/tests/qemuxml2argvdata/cpu-host-model.x86_64-5.0.0.args
+@@ -12,7 +12,7 @@ XDG_CONFIG_HOME=/tmp/lib/domain--1-QEMUGuest1/.config \
+ -object secret,id=masterKey0,format=raw,file=/tmp/lib/domain--1-QEMUGuest1/master-key.aes \
+ -machine pc-q35-5.0,usb=off,dump-guest-core=off \
+ -accel kvm \
+--cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,clflushopt=on,umip=on,md-clear=on,stibp=on,arch-capabilities=on,ssbd=on,xsaves=on,pdpe1gb=on,skip-l1dfl-vmentry=on,pschange-mc-no=on \
++-cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,mpx=on,clflushopt=on,umip=on,md-clear=on,stibp=on,arch-capabilities=on,ssbd=on,xsaves=on,pdpe1gb=on,skip-l1dfl-vmentry=on,pschange-mc-no=on \
+ -m 214 \
+ -overcommit mem-lock=off \
+ -smp 1,sockets=1,cores=1,threads=1 \
+diff --git a/tests/qemuxml2argvdata/cpu-tsc-frequency.x86_64-4.0.0.args b/tests/qemuxml2argvdata/cpu-tsc-frequency.x86_64-4.0.0.args
+index ba16067..fb45f86 100644
+--- a/tests/qemuxml2argvdata/cpu-tsc-frequency.x86_64-4.0.0.args
++++ b/tests/qemuxml2argvdata/cpu-tsc-frequency.x86_64-4.0.0.args
+@@ -13,7 +13,7 @@ QEMU_AUDIO_DRV=none \
+ -object secret,id=masterKey0,format=raw,file=/tmp/lib/domain--1-QEMUGuest1/master-key.aes \
+ -machine pc-i440fx-4.0,usb=off,dump-guest-core=off \
+ -accel kvm \
+--cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,clflushopt=on,umip=on,ssbd=on,xsaves=on,pdpe1gb=on,invtsc=on,tsc-frequency=4567890000 \
++-cpu Skylake-Client-IBRS,ss=on,vmx=on,hypervisor=on,tsc-adjust=on,mpx=on,clflushopt=on,umip=on,ssbd=on,xsaves=on,pdpe1gb=on,invtsc=on,tsc-frequency=4567890000 \
+ -m 214 \
+ -overcommit mem-lock=off \
+ -smp 1,sockets=1,cores=1,threads=1 \
