@@ -19,7 +19,7 @@ set -e
 #REMOVE_CONFIG_FROM_TEMPLATE#
 
 case "$1" in
-    remove|purge)
+    remove)
         remove_config_from_template \
             "/etc/libvirt/qemu/networks/default.xml" \
             "/usr/share/libvirt/networks/default.xml" \
@@ -32,6 +32,18 @@ case "$1" in
 
         # Remove the link set up by postinst
         rm -f /etc/libvirt/qemu/networks/autostart/default.xml
+    ;;
+
+    purge)
+        # a running libvirt-dnsmasq will break these removals
+        # yet the lifecycle of the network is non-related to the pkg purge
+        # Therefore ignore errors on these removals, better leave a user than break
+        if getent group libvirt-dnsmasq >/dev/null; then
+            delgroup libvirt-dnsmasq --system >/dev/null || true
+        fi
+        if getent passwd libvirt-dnsmasq >/dev/null; then
+            deluser libvirt-dnsmasq --system >/dev/null || true
+        fi
     ;;
 
     upgrade|disappear|failed-upgrade|abort-install|abort-upgrade)

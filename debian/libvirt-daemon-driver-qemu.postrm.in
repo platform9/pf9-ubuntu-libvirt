@@ -79,16 +79,6 @@ case "$1" in
                 rmdir --ignore-fail-on-non-empty "$LOCAL_ABSTRACTIONS_DIR"
             fi
         fi
-
-        # a running libvirt-dnsmasq will break these removals
-        # yet the lifecycle of the network is non-related to the pkg purge
-        # Therefore ignore errors on these removals, better leave a user than break
-        if getent group libvirt-dnsmasq >/dev/null; then
-            delgroup libvirt-dnsmasq --system >/dev/null || true
-        fi
-        if getent passwd libvirt-dnsmasq >/dev/null; then
-            deluser libvirt-dnsmasq --system >/dev/null || true
-        fi
     ;;
 
     upgrade|disappear|failed-upgrade|abort-install|abort-upgrade)
