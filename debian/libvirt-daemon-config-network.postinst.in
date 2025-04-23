@@ -16,6 +16,23 @@ set -e
 
 #CREATE_CONFIG_FROM_TEMPLATE#
 
+add_users_groups() {
+    if ! getent group libvirt-dnsmasq >/dev/null; then
+        addgroup --quiet --system libvirt-dnsmasq
+    fi
+    if ! getent passwd libvirt-dnsmasq >/dev/null; then
+        adduser --quiet \
+                --system \
+                --ingroup libvirt-dnsmasq \
+                --disabled-login \
+                --disabled-password \
+                --home /var/lib/libvirt/dnsmasq \
+                --no-create-home \
+                --gecos "Libvirt Dnsmasq" \
+                libvirt-dnsmasq
+    fi
+}
+
 includes_addr() {
     addr=${1}
     mask=${2}
@@ -81,6 +98,7 @@ maybe_set_autostart()
 
 case "$1" in
     configure)
+        add_users_groups
         create_config_from_template \
             "/etc/libvirt/qemu/networks/default.xml" \
             "/usr/share/libvirt/networks/default.xml" \
