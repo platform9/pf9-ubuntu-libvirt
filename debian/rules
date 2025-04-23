@@ -283,7 +283,7 @@ ifeq ($(DEB_HOST_ARCH_OS), linux)
 
 	# Copy dnsmasq configuration
 	mkdir -p $(DEB_DESTDIR)/etc/dnsmasq.d-available/
-	cp debian/libvirt-daemon-driver-qemu.dnsmasq \
+	cp debian/libvirt-daemon-config-network.dnsmasq \
 	   $(DEB_DESTDIR)/etc/dnsmasq.d-available/libvirt-daemon
 
 	# Add profile script to automatically set default URI
