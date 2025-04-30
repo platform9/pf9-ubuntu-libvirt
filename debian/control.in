@@ -270,6 +270,7 @@ Enhances:
 Breaks:
  libvirt-clients (<< 6.9.0-2~),
  libvirt-daemon-system (<< 10.6.0-2~),
+ libvirt-daemon-config-network (<< 11.0.0-2ubuntu9~),
 Replaces:
  libvirt-clients (<< 6.9.0-2~),
  libvirt-daemon-system (<< 10.6.0-2~),
@@ -740,8 +741,10 @@ Depends:
  ${misc:Depends},
 Breaks:
  libvirt-daemon-system (<< 6.9.0-2~),
+ libvirt-daemon-driver-qemu (<< 11.0.0-2ubuntu9~),
 Replaces:
  libvirt-daemon-system (<< 6.9.0-2~),
+ libvirt-daemon-driver-qemu (<< 11.0.0-2ubuntu9~),
 Description: virtualization daemon - configuration files (default network)
  @COMMON_DESCRIPTION@
  .
