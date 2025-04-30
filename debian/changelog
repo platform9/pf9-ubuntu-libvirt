@@ -1,3 +1,9 @@
+libvirt (10.0.0-2ubuntu8.8) noble; urgency=medium
+
+  * Move README.Debian to libvirt0 package (LP: #2108995).
+
+ -- Lukas Märdian <slyon@ubuntu.com>  Wed, 30 Apr 2025 12:07:26 +0200
+
 libvirt (10.0.0-2ubuntu8.7) noble; urgency=medium
 
   [ Heinrich Schuchardt ]
