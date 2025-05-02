@@ -1,3 +1,9 @@
+libvirt (11.0.0-2ubuntu7) questing; urgency=medium
+
+  * Rebuild against latest fuse3
+
+ -- Jeremy Bícha <jbicha@ubuntu.com>  Fri, 02 May 2025 09:11:40 -0400
+
 libvirt (11.0.0-2ubuntu6) plucky; urgency=medium
 
   * Fix potential issue in regard to conffile transfer on upgrades
