@@ -1,0 +1,16 @@
+#!/bin/sh
+
+set -e
+
+# begin-remove-after: released:26.04
+# Keep existing configuration files (some created by maintainer scripts from
+# templates) in (old < 11.0.0-2ubuntu8) libvirt-daemon-driver-qemu.postinst.
+# This logic moved into libvirt-daemon-config-network, but we want to keep the
+# original files. (LP: #2107448)
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    dpkg-divert --rename --divert /etc/libvirt/qemu/networks/default.xml.dpkg-upgrade --add /etc/libvirt/qemu/networks/default.xml
+    dpkg-divert --rename --divert /etc/dnsmasq.d-available/libvirt-daemon.dpkg-upgrade --add /etc/dnsmasq.d-available/libvirt-daemon
+fi
+# end-remove-after
+
+#DEBHELPER#

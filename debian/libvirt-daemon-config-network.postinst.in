@@ -96,6 +96,17 @@ maybe_set_autostart()
     echo "Not enabling default network as no free network was found"
 }
 
+# begin-remove-after: released:26.04
+# Restore existing configuration files (some created by maintainer scripts from
+# templates) in (old < 11.0.0-2ubuntu8) libvirt-daemon-driver-qemu.postinst.
+# This logic moved into libvirt-daemon-config-network, but we want to keep the
+# original files. (LP: #2107448)
+if [ "$1" = configure ] || [ "$1" = abort-upgrade ]; then
+    dpkg-divert --rename --divert /etc/libvirt/qemu/networks/default.xml.dpkg-upgrade --remove /etc/libvirt/qemu/networks/default.xml
+    dpkg-divert --rename --divert /etc/dnsmasq.d-available/libvirt-daemon.dpkg-upgrade --remove /etc/dnsmasq.d-available/libvirt-daemon
+fi
+# end-remove-after
+
 case "$1" in
     configure)
         add_users_groups
