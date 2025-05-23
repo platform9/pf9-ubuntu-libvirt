@@ -1,3 +1,9 @@
+libvirt (11.0.0-2ubuntu8) questing; urgency=medium
+
+  * No-change rebuild for libxml2 soname change.
+
+ -- Matthias Klose <doko@ubuntu.com>  Fri, 23 May 2025 06:06:37 +0200
+
 libvirt (11.0.0-2ubuntu7) questing; urgency=medium
 
   * Rebuild against latest fuse3
