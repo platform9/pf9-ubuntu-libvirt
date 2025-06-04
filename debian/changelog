@@ -1,3 +1,18 @@
+libvirt (10.0.0-2ubuntu8.8) noble; urgency=medium
+
+  [ Lukas Märdian ]
+  * Move README.Debian to libvirt0 package (LP: #2108995).
+
+  [ Hector Cao ]
+  * d/p/u/lp2106812-cpu_map-Drop-mpx-from-x86-cpu-models.patch:
+    Memory protection extensions (MPX) were introduced in Intel Skylake
+    generation CPUs and provided hardware support for bound checking. This
+    feature will not be supported in Intel CPUs beginning with the Ice Lake
+    generation. Remove missing mpx feature so that libvirts detects correctly
+    CPU models (Icelake, ..) instead of the old Blackwell (LP: #2106812)
+
+ -- Lukas Märdian <slyon@ubuntu.com>  Wed, 04 Jun 2025 09:53:50 +0200
+
 libvirt (10.0.0-2ubuntu8.7) noble; urgency=medium
 
   [ Heinrich Schuchardt ]

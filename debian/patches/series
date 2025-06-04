@@ -60,3 +60,4 @@ ubuntu/lp-2083986-drop-vmx-from-migratable-cpu-when-origCPU-set.patch
 ubuntu-aa/virt-aa-helper-allow-riscv64-EDK-II.patch
 ubuntu/lp-2084136-fix-get-number-block-io-throttle-params.patch
 ubuntu-aa/lp-2100024-Allow-SGX-if-configured.patch
+ubuntu/lp2106812-cpu_map-Drop-mpx-from-x86-cpu-models.patch
