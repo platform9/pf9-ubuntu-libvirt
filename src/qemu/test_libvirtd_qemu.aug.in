@@ -124,8 +124,6 @@ module Test_libvirtd_qemu =
 { "slirp_helper" = "/usr/bin/slirp-helper" }
 { "qemu_rdp" = "qemu-rdp" }
 { "dbus_daemon" = "dbus-daemon" }
-{ "swtpm_user" = "tss" }
-{ "swtpm_group" = "tss" }
 { "capability_filters"
     { "1" = "capname" }
 }
