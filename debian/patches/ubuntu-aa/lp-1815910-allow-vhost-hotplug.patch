@@ -21,8 +21,8 @@ Origin: https://www.redhat.com/archives/libvir-list/2019-April/msg00750.html
 Bug-Ubuntu: https://bugs.launchpad.net/bugs/1815910
 Last-Update: 2019-05-15
 
---- a/src/security/apparmor/libvirt-qemu.in
-+++ b/src/security/apparmor/libvirt-qemu.in
+--- a/src/security/apparmor/libvirt-qemu
++++ b/src/security/apparmor/libvirt-qemu
 @@ -276,6 +276,11 @@
    # for vfio hotplug on systems without static vfio (LP: #1775777)
    /dev/vfio/vfio rw,
