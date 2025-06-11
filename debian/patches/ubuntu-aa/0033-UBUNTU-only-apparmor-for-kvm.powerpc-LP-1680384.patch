@@ -23,8 +23,8 @@ Last-Update: 2018-06-17
  src/security/apparmor/libvirt-qemu.in | 7 +++++++
  1 file changed, 7 insertions(+)
 
---- a/src/security/apparmor/libvirt-qemu.in
-+++ b/src/security/apparmor/libvirt-qemu.in
+--- a/src/security/apparmor/libvirt-qemu
++++ b/src/security/apparmor/libvirt-qemu
 @@ -256,6 +256,13 @@
    /var/lib/charm/*/ceph.conf r,
    /run/ceph/rbd-client-*.asok rw,
