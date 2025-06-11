@@ -8,7 +8,7 @@ Bug-Ubuntu: https://bugs.launchpad.net/bugs/1948880
 Last-Update: 2021-11-11
 --- a/src/qemu/qemu.conf.in
 +++ b/src/qemu/qemu.conf.in
-@@ -927,11 +927,14 @@
+@@ -1031,11 +1031,14 @@
  
  # User for the swtpm TPM Emulator
  #
@@ -29,9 +29,9 @@ Last-Update: 2021-11-11
  # libvirt behaviour based on the capabilities of the qemu process. This option
 --- a/src/qemu/test_libvirtd_qemu.aug.in
 +++ b/src/qemu/test_libvirtd_qemu.aug.in
-@@ -111,8 +111,6 @@ module Test_libvirtd_qemu =
- { "pr_helper" = "qemu-pr-helper" }
+@@ -124,8 +124,6 @@ module Test_libvirtd_qemu =
  { "slirp_helper" = "/usr/bin/slirp-helper" }
+ { "qemu_rdp" = "qemu-rdp" }
  { "dbus_daemon" = "dbus-daemon" }
 -{ "swtpm_user" = "tss" }
 -{ "swtpm_group" = "tss" }
