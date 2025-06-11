@@ -1,1 +1,3 @@
 etc/libvirt/qemu/networks
+etc/dnsmasq.d-available
+var/lib/libvirt/dnsmasq
