@@ -19,8 +19,8 @@ Signed-off-by: Stefan Bader <stefan.bader@canonical.com>
  src/security/apparmor/libvirt-qemu.in | 4 ++++
  1 file changed, 4 insertions(+)
 
---- a/src/security/apparmor/libvirt-qemu.in
-+++ b/src/security/apparmor/libvirt-qemu.in
+--- a/src/security/apparmor/libvirt-qemu
++++ b/src/security/apparmor/libvirt-qemu
 @@ -11,6 +11,10 @@
    capability setgid,
    capability setuid,
