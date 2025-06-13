@@ -8,7 +8,17 @@ set -e
 # This logic moved into libvirt-daemon-config-network, but we want to keep the
 # original files. (LP: #2107448)
 if [ "$1" = install ] || [ "$1" = upgrade ]; then
-    dpkg-divert --rename --divert /etc/libvirt/qemu/networks/default.xml.dpkg-upgrade --add /etc/libvirt/qemu/networks/default.xml
+    # Not owned by the pkg, postrm might call remove_config_from_template which would leave a .dpkg-backup
+    # Priority #1 - if there still is a /etc/libvirt/qemu/networks/default.xml - keep it untouched
+    # Priority #2 - if not #1, but there is a /etc/libvirt/qemu/networks/default.xml.dpkg-backup restore it as active config
+    # Priority #3 - if neither of the above apply, it means next install will do a fresh create_config_from_template in postinst
+    netconf="/etc/libvirt/qemu/networks/default.xml"
+    if [ ! -e "${netconf}" ]; then
+        if [ -e "${netconf}.dpkg-backup" ]; then
+            cp "${netconf}.dpkg-backup" "${netconf}"
+        fi
+    fi
+    # Owned by the pkg, if it was modified dpkg would retain it as .dpkg-upgrade
     dpkg-divert --rename --divert /etc/dnsmasq.d-available/libvirt-daemon.dpkg-upgrade --add /etc/dnsmasq.d-available/libvirt-daemon
 fi
 # end-remove-after
