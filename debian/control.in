@@ -733,6 +733,7 @@ Package: libvirt-daemon-config-network
 Section: admin
 Architecture: all
 Depends:
+ adduser,
  libvirt-common (<< ${source:Version}.1~),
  libvirt-common (>= ${source:Version}),
  libvirt-daemon-driver-network (<< ${source:Version}.1~),
