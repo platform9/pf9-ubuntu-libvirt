@@ -64,6 +64,12 @@ set_autostart()
         ln -s /etc/libvirt/qemu/networks/default.xml \
               /etc/libvirt/qemu/networks/autostart/
     fi
+    # Since the src:libvirt package was split to not install this autostart
+    # configuration together with (ahead of) libvirt-daemon itself, we need
+    # to explicitly remove the stamp file, so that the trigger
+    # "libvirt-restart-libvirtd" will launch the autostart configuration on
+    # libvirtd.service restart.
+    rm -f /run/libvirt/network/autostarted
 }
 
 # on first install, don't set default network to autostart if we already
