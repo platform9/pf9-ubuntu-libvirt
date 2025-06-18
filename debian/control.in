@@ -741,8 +741,6 @@ Depends:
  libvirt0 (<< ${source:Version}.1~),
  libvirt0 (>= ${source:Version}),
  ${misc:Depends},
-Recommends:
- libvirt-clients,
 Breaks:
  libvirt-daemon-system (<< 6.9.0-2~),
  libvirt-daemon-driver-qemu (<< 11.0.0-2ubuntu9~),
