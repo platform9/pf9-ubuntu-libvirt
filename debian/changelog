@@ -103,19 +103,19 @@ libvirt (11.4.0-1ubuntu1) questing; urgency=medium
   * Move autostart of default bridged network from libvirt-daemon-driver-qemu
     to libvirt-daemon-config-network.postinst, as it depends on the default.xml
     template shipped by the latter. (LP: #2107448)
-  * Move dnsmasq related enhancements to libvirt-daemon-config-network
-    - run dnsmasq as libvirt-dnsmasq (LP: 1743718)
-    - d/libvirt-daemon-config-network.postinst*: add libvirt-dnsmasq user/group,
-      as moved from d/libvirt-daemon-driver-qemu.postinst.
-    - d/libvirt-daemon-config-network.postrm*: remove libvirt-dnsmasq user/group
-      on purge, as moved from d/libvirt-daemon-driver-qemu.postinst.
-    - Move dnsmasq configuration to work with system wide dnsmasq-base from
-      libvirt-daemon-driver-qemu.post* to libvirt-daemon-config-network.post*
-  * d/control: Add Breaks/Replaces, to account for the move of configuration of
-    the default bridged network to libvirt-daemon-config-network.
-    As per https://wiki.debian.org/PackageTransition case #9.
-  * d/t/network: Test automatic virbr0 setup via autopkgtest.
-  * d/l-d-config-network.{pre,post}inst.in: Add diversions for network config.
+    - Move dnsmasq related enhancements to libvirt-daemon-config-network
+      + run dnsmasq as libvirt-dnsmasq (LP: 1743718)
+      + d/libvirt-daemon-config-network.postinst*: add libvirt-dnsmasq user/group,
+        as moved from d/libvirt-daemon-driver-qemu.postinst.
+      + d/libvirt-daemon-config-network.postrm*: remove libvirt-dnsmasq user/group
+        on purge, as moved from d/libvirt-daemon-driver-qemu.postinst.
+      + Move dnsmasq configuration to work with system wide dnsmasq-base from
+        libvirt-daemon-driver-qemu.post* to libvirt-daemon-config-network.post*
+    - d/control: Add Breaks/Replaces, to account for the move of configuration of
+      the default bridged network to libvirt-daemon-config-network.
+      As per https://wiki.debian.org/PackageTransition case #9.
+    - d/t/network: Test automatic virbr0 setup via autopkgtest.
+    - d/l-d-config-network.{pre,post}inst.in: Add diversions for network config.
   * Drop Changes:
     - d/libvirt-daemon-system.postinst: fix old libvirt-dnsmasq users group
       [Upgrade path for 4.0.0-1ubuntu5~ not relevant anymore]
