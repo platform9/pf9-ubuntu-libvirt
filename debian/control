@@ -47,6 +47,7 @@ Build-Depends:
  libxen-dev [amd64 arm64],
  libxml2-dev,
  libxml2-utils,
+ libzfslinux-dev [linux-amd64 linux-arm64 linux-armhf linux-i386 linux-ppc64el linux-s390x],
  meson,
  po-debconf,
  python3-docutils,
@@ -294,6 +295,7 @@ Enhances:
 Breaks:
  libvirt-clients (<< 6.9.0-2~),
  libvirt-daemon-system (<< 10.6.0-2~),
+ libvirt-daemon-config-network (<< 11.0.0-2ubuntu9~),
 Replaces:
  libvirt-clients (<< 6.9.0-2~),
  libvirt-daemon-system (<< 10.6.0-2~),
@@ -843,6 +845,7 @@ Package: libvirt-daemon-config-network
 Section: admin
 Architecture: all
 Depends:
+ adduser,
  libvirt-common (<< ${source:Version}.1~),
  libvirt-common (>= ${source:Version}),
  libvirt-daemon-driver-network (<< ${source:Version}.1~),
@@ -850,10 +853,14 @@ Depends:
  libvirt0 (<< ${source:Version}.1~),
  libvirt0 (>= ${source:Version}),
  ${misc:Depends},
+Recommends:
+ libvirt-clients,
 Breaks:
  libvirt-daemon-system (<< 6.9.0-2~),
+ libvirt-daemon-driver-qemu (<< 11.0.0-2ubuntu9~),
 Replaces:
  libvirt-daemon-system (<< 6.9.0-2~),
+ libvirt-daemon-driver-qemu (<< 11.0.0-2ubuntu9~),
 Description: virtualization daemon - configuration files (default network)
  libvirt exposes a long-term stable API that can be used to interact with
  various hypervisors. Its architecture is highly modular, with most features
