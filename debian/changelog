@@ -42,8 +42,10 @@ libvirt (11.4.0-1ubuntu1) questing; urgency=medium
       + d/t/smoke-lxc: retry check_domain being flaky on arm64
     - dnsmasq related enhancements
       + run dnsmasq as libvirt-dnsmasq (LP 1743718)
-      + d/libvirt-daemon-driver-qemu.postinst*: add libvirt-dnsmasq user and group
-      + d/libvirt-daemon-driver-qemu.postrm*: remove libvirt-dnsmasq user and group
+      + d/libvirt-daemon-driver-qemu.postinst*: add libvirt-dnsmasq user
+        and group
+      + d/libvirt-daemon-driver-qemu.postrm*: remove libvirt-dnsmasq user
+        and group
         on purge
       + d/p/ubuntu/dnsmasq-as-priv-user: write dnsmasq config with user
         libvirt-dnsmasq and adapt the self tests to expect that config
@@ -105,14 +107,14 @@ libvirt (11.4.0-1ubuntu1) questing; urgency=medium
     template shipped by the latter. (LP: #2107448)
     - Move dnsmasq related enhancements to libvirt-daemon-config-network
       + run dnsmasq as libvirt-dnsmasq (LP: 1743718)
-      + d/libvirt-daemon-config-network.postinst*: add libvirt-dnsmasq user/group,
-        as moved from d/libvirt-daemon-driver-qemu.postinst.
-      + d/libvirt-daemon-config-network.postrm*: remove libvirt-dnsmasq user/group
-        on purge, as moved from d/libvirt-daemon-driver-qemu.postinst.
+      + d/libvirt-daemon-config-network.postinst*: add libvirt-dnsmasq
+        user/group, as moved from d/libvirt-daemon-driver-qemu.postinst.
+      + d/libvirt-daemon-config-network.postrm*: remove libvirt-dnsmasq
+        user/group on purge, as moved from d/libvirt-daemon-driver-qemu.postinst
       + Move dnsmasq configuration to work with system wide dnsmasq-base from
         libvirt-daemon-driver-qemu.post* to libvirt-daemon-config-network.post*
-    - d/control: Add Breaks/Replaces, to account for the move of configuration of
-      the default bridged network to libvirt-daemon-config-network.
+    - d/control: Add Breaks/Replaces, to account for the move of configuration
+      of the default bridged network to libvirt-daemon-config-network.
       As per https://wiki.debian.org/PackageTransition case #9.
     - d/t/network: Test automatic virbr0 setup via autopkgtest.
     - d/l-d-config-network.{pre,post}inst.in: Add diversions for network config.
