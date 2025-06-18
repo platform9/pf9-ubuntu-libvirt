@@ -64,7 +64,6 @@ set_autostart()
         ln -s /etc/libvirt/qemu/networks/default.xml \
               /etc/libvirt/qemu/networks/autostart/
     fi
-    /usr/bin/virsh net-start default || echo "WARNING: Cannot enable libvirt default network."
 }
 
 # on first install, don't set default network to autostart if we already
