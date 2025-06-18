@@ -1,3 +1,16 @@
+libvirt (11.4.0-1ubuntu2) questing; urgency=medium
+
+  * d/l-d-config-network.postinst: clear 'autostarted' state, to activate
+    network on install (LP: #2093864)
+  * Drop Changes: [Replaced by the above]
+    - Start default network on install (LP 2093864)
+      + d/l-d-config-network.postinst: add explicit virsh net-start workaround
+      + d/control: add libvirt-clients Recommends to l-d-config-network
+      + d/l-d-config-network.dirs: add var/libvirt/dnsmasq to store lease files
+        to avoid a warning on install
+
+ -- Lukas Märdian <slyon@ubuntu.com>  Wed, 25 Jun 2025 11:02:02 +0200
+
 libvirt (11.4.0-1ubuntu1) questing; urgency=medium
 
   [ Christian Ehrhardt ]
