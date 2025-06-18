@@ -93,6 +93,10 @@ libvirt (11.4.0-1ubuntu1) questing; urgency=medium
       libvirt-daemon-driver-qemu, because passt is in universe.
     - d/control: Make libvirt-daemon Suggest (instead of Recommend)
       libvirt-daemon-plugin-sanlock, which is in universe.
+  * Added changes
+    - d/control: re-generate from d/control-in: we stop changing both files
+      and eventually re-generate from d/control-in as it is meant to be.
+      Having more than just d/control-in is only a git-import artifact anyway.
   * Drop changes [in Debian 11.1.0-2]
     - Fix potential issue in regard to conffile transfer on upgrades
       (LP 2105496)
@@ -118,6 +122,8 @@ libvirt (11.4.0-1ubuntu1) questing; urgency=medium
       As per https://wiki.debian.org/PackageTransition case #9.
     - d/t/network: Test automatic virbr0 setup via autopkgtest.
     - d/l-d-config-network.{pre,post}inst.in: Add diversions for network config.
+    - d/l-d-config-network.{pre,post}inst.in: retain non pkg owned network
+      config.
   * Start default network on install (LP: #2093864)
     - d/l-d-config-network.postinst: add explicit virsh net-start workaround
     - d/control: add libvirt-clients Recommends to l-d-config-network
