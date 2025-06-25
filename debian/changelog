@@ -1,3 +1,10 @@
+libvirt (11.0.0-2ubuntu6.2) plucky; urgency=medium
+
+  * l-d-config-network.postinst: clear 'autostarted' state, to activate
+    network on install (LP: #2093864)
+
+ -- Lukas Märdian <slyon@ubuntu.com>  Wed, 25 Jun 2025 11:30:39 +0200
+
 libvirt (11.0.0-2ubuntu6.1) plucky; urgency=medium
 
   * d/control: Add Pre-Depends on libvirt-daemon-config-network, as
