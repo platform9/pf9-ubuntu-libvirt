@@ -1,3 +1,13 @@
+libvirt (11.0.0-2ubuntu6.2) plucky; urgency=medium
+
+  * l-d-config-network.postinst: clear 'autostarted' state, to activate
+    network on install (LP: #2093864)
+  * d/control: Change Pre-Depends to just Depends on l-d-config-network, as it
+    turns out the Pre-Depends causes ordering issues and is not actually needed
+    (LP: #2107448).
+
+ -- Lukas Märdian <slyon@ubuntu.com>  Wed, 02 Jul 2025 10:43:23 +0200
+
 libvirt (11.0.0-2ubuntu6.1) plucky; urgency=medium
 
   * d/control: Add Pre-Depends on libvirt-daemon-config-network, as
