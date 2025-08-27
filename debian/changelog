@@ -1,3 +1,13 @@
+libvirt (10.0.0-2ubuntu8.9) noble; urgency=medium
+
+  * d/p/u/lp-2117467-virdevmapper-device-name-for-targets.patch:
+    virdevmapper: Always use device name for finding targets. This ensures
+    that all the target devices of a multipath device are added to the
+    namespace/cgroup of the guest domain.
+    Closes LP: #2117467.
+
+ -- Bhavin Gandhi <bhavin192@geeksocket.in>  Tue, 22 Jul 2025 17:26:55 +0530
+
 libvirt (10.0.0-2ubuntu8.8) noble; urgency=medium
 
   [ Lukas Märdian ]
