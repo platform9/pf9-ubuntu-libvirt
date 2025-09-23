@@ -1,4 +1,4 @@
-libvirt (10.0.0-2ubuntu8.9) noble; urgency=medium
+libvirt (10.0.0-2ubuntu108.9) noble; urgency=medium
 
   * d/p/u/lp-2117467-virdevmapper-device-name-for-targets.patch:
     virdevmapper: Always use device name for finding targets. This ensures
