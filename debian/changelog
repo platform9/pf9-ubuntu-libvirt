@@ -1,4 +1,4 @@
-libvirt (8.0.0-1ubuntu7.13) jammy; urgency=medium
+libvirt (8.0.0-1ubuntu107.13) jammy; urgency=medium
 
   * d/p/u/lp-2117467-virdevmapper-device-name-for-targets.patch:
     virdevmapper: Always use device name for finding targets. This ensures
