@@ -1,3 +1,13 @@
+libvirt (8.0.0-1ubuntu107.13) jammy; urgency=medium
+
+  * d/p/u/lp-2117467-virdevmapper-device-name-for-targets.patch:
+    virdevmapper: Always use device name for finding targets. This ensures
+    that all the target devices of a multipath device are added to the
+    namespace/cgroup of the guest domain.
+    Closes LP: #2117467.
+
+ -- Bhavin Gandhi <bhavin192@geeksocket.in>  Tue, 22 Jul 2025 13:50:20 +0530
+
 libvirt (8.0.0-1ubuntu7.12) jammy; urgency=medium
 
   * d/p/u/lp2106812-cpu_map-Drop-mpx-from-x86-cpu-models.patch:

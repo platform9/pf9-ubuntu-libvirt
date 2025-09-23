@@ -56,6 +56,7 @@ ubuntu/lp-2077336-drop-tpm-tis-arch-validation-01.patch
 ubuntu/lp-2077336-drop-tpm-tis-arch-validation-02.patch
 ubuntu/lp-2077336-drop-tpm-tis-arch-validation-03.patch
 ubuntu/lp-2077336-drop-tpm-tis-arch-validation-04.patch
+ubuntu/lp-2117467-virdevmapper-device-name-for-targets.patch
 
 # Ubuntu Apparmor Changes
 ubuntu-aa/0020-virt-aa-helper-ubuntu-storage-paths.patch
